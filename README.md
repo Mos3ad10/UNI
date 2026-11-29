@@ -7,16 +7,15 @@ is packaged in the [full local bundle release](https://github.com/Mos3ad10/UNI/r
 Old ALS, FAISS, embedding, training, and experiment weights were left out of
 that bundle. No cloud LLM or Ollama is used.
 
-For a runnable copy, download all nine `.tar.partNN` release files and
-`SHA256SUMS.txt` into one folder. Use Python 3.10 or later to verify and join
-the parts, then extract the archive:
+For a runnable copy, download the core archive, every numbered Qwen model part,
+and `SHA256SUMS.txt` from the release into one folder. Use Python 3.10 or later
+to verify and restore the files:
 
 ```powershell
 python scripts/assemble_release.py C:\path\to\downloads
-tar -xf C:\path\to\downloads\MovieRecommender_Friend.tar -C C:\path\to\downloads
 ```
 
-Keep about 50 GB free while downloading, reassembling, and extracting. Open
+Keep about 35 GB free while downloading and restoring. Open
 the extracted `MovieRecommender_Friend` folder in VS Code and follow
 [START_HERE.md](START_HERE.md) there. The first chat request loads Qwen and
 can take longer. Company search, verified actor credits, and posters need a
