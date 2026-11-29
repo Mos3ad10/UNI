@@ -1,0 +1,7 @@
+# Preserve exact audited Matplotlib SVG bytes, whose path data has legal trailing spaces.
+reports/figures/phase_6_*.svg whitespace=-blank-at-eol
+# Preserve the native failure traceback and profiler transcript verbatim.
+reports/evidence/advanced_full_native_run.txt whitespace=-blank-at-eol
+reports/evidence/advanced_full_profile.txt whitespace=-blank-at-eof
+# Keep raw Phase 7 progress/error transcripts byte-for-byte in the working tree.
+reports/evidence/phase_7_*.txt whitespace=-blank-at-eol,-blank-at-eof
