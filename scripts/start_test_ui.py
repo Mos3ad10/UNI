@@ -33,9 +33,14 @@ def get(url):
 
 
 def poster_token():
-    # Posters are intentionally disabled in the local tester. This keeps the
-    # UI offline and prevents a private TMDb token from enabling the poster
-    # process accidentally.
+    token = os.environ.get("TMDB_READ_ACCESS_TOKEN", "").strip()
+    if token:
+        return token
+    settings = ROOT / ".env"
+    if settings.is_file():
+        for line in settings.read_text(encoding="utf-8").splitlines():
+            if line.startswith("TMDB_READ_ACCESS_TOKEN="):
+                return line.partition("=")[2].strip().strip('"').strip("'")
     return ""
 
 
@@ -123,8 +128,8 @@ def main():
         "url": URL,
         "api_pid": api.pid if api else prior.get("api_pid"),
         "ui_pid": ui.pid if ui else prior.get("ui_pid"),
-        "poster_pid": posters.pid if posters else None,
-        "posters_enabled": False,
+        "poster_pid": posters.pid if posters else prior.get("poster_pid"),
+        "posters_enabled": bool(token),
     }
     marker.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
