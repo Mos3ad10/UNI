@@ -37,6 +37,19 @@ all-ratings ranker for requests with prior ratings and no explicit text.
 - Run the Streamlit tester through the single-worker localhost FastAPI
   launcher. Do not load an old model or use a cloud service.
 
+## Transfer to a different PC
+
+The original PC continues to use its existing `subway_rl` environment. For a
+new Windows PC, the viewer selected an environment named `UNI` with Python
+3.10.x and the pinned project dependencies. The new-PC setup verifies the
+selected final processed dataset and LightGBM ranker downloaded from GitHub,
+then checks for the pinned Qwen3-8B snapshot locally. Only when no verified
+local Qwen copy is available may it download revision
+`b968826d9c46dd6066d109eabc6255188de91218` from Hugging Face. All serving
+and model SHA-256 checks remain required. Hugging Face is a download source,
+not an inference service. Do not change the models, data split, or runtime
+behavior during transfer. See `SETUP_ON_ANOTHER_PC.md`.
+
 ## Step 2: conversational local tester
 
 The Streamlit screen accepts a message and follow-up requests without a saved

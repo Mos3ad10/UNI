@@ -18,7 +18,6 @@ from scripts.assemble_release import CORE, assemble, digest_file
 
 REPOSITORY = "Mos3ad10/UNI"
 RELEASE_TAG = "full-local-bundle-2026-11-29"
-API_URL = f"https://api.github.com/repos/{REPOSITORY}/releases/tags/{RELEASE_TAG}"
 USER_AGENT = "UNI-movie-recommender-installer"
 BUFFER_BYTES = 8 * 1024 * 1024
 
@@ -31,10 +30,11 @@ def open_url(url: str, *, start: int = 0):
     return urllib.request.urlopen(request, timeout=120)
 
 
-def release_assets() -> list[dict]:
-    with open_url(API_URL) as response:
+def release_assets(tag: str = RELEASE_TAG) -> list[dict]:
+    api_url = f"https://api.github.com/repos/{REPOSITORY}/releases/tags/{tag}"
+    with open_url(api_url) as response:
         release = json.load(response)
-    if release.get("draft") or release.get("tag_name") != RELEASE_TAG:
+    if release.get("draft") or release.get("tag_name") != tag:
         raise ValueError("The pinned release is unavailable")
     assets = release.get("assets", [])
     if not assets or any(asset.get("state") != "uploaded" for asset in assets):

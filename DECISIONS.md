@@ -1,5 +1,28 @@
 # Decisions for the active cascade project
 
+## ADR-050: `UNI` environment and conditional Qwen download on a new PC
+
+- **Authorization:** 30 November 2026. The viewer asked the receiving agent
+  to check a different PC, create an environment named `UNI`, fill missing
+  Python/libraries, reuse Qwen if present or download it from Hugging Face,
+  and use the final dataset already on GitHub.
+- **Selection:** Keep the original PC on `subway_rl`. On another PC, create or
+  reuse `UNI` with Python 3.10.x, install the pinned CUDA PyTorch and project
+  dependencies, and verify CUDA before downloading large files. Download the
+  final processed dataset TAR and separate selected LightGBM ranker asset
+  from the GitHub dataset Release. Verify their SHA-256 hashes and serving
+  manifest. Search the project path, common local folders, and Hugging Face
+  cache for the pinned Qwen3-8B snapshot. Reuse only a hash-verified copy;
+  otherwise download revision `b968826d9c46dd6066d109eabc6255188de91218`
+  from Hugging Face and verify it before local inference.
+- **Reason and limit:** The 1.1 MB ranker asset avoids downloading the full
+  16.6 GB bundle just to obtain that weight. No model choice, data split, or
+  ranking behavior changes. The download path was simulated with small files,
+  the existing-asset path passed on this PC, and the clean-copy suite passed
+  53 tests. The `UNI` environment and actual Hugging Face transfer have not
+  been exercised on the friend's PC. See `reports/new_pc_setup_evidence.md`.
+
+
 ## ADR-049: GitHub source, complete bundle, and standalone final dataset
 
 - **Authorization:** 29–30 November 2026. The viewer requested the clean

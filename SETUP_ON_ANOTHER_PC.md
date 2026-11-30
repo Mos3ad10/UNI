@@ -1,35 +1,28 @@
-# Set up the complete project on another Windows PC
+# Set up the movie recommender on a different Windows PC
 
-This guide is for a person or AI coding agent working on a **different PC**.
-Follow the steps in order. Report what actually passed; do not claim the app
-works until the local test screen opens and answers a request.
+This guide is for a person or AI coding agent with access to the **new PC or
+laptop**. Use the environment named **`UNI`** on that PC. The original working
+PC still uses its existing `subway_rl` environment; do not change it for this
+transfer. Follow the checks in order and report the actual results from the
+new PC.
 
-## What is on GitHub
+## Where the files come from
 
-- The [Code repository](https://github.com/Mos3ad10/UNI) has source code,
-  configuration, tests, reports, and the download and verification scripts.
-  A Git clone alone is **not runnable** because large runtime files are excluded
-  from Git.
-- The [complete local bundle Release](https://github.com/Mos3ad10/UNI/releases/tag/full-local-bundle-2026-11-29)
-  has 14 attached files: one core archive, 12 Qwen model parts, and
-  `SHA256SUMS.txt`. The core archive contains the final processed catalog,
-  rating-history files, selected LightGBM ranker, and active app code. The
-  download script verifies the 14 files and restores the five model shards.
-- The [standalone final dataset Release](https://github.com/Mos3ad10/UNI/releases/tag/final-dataset-2026-11-30)
-  contains the final processed serving data for anyone who needs the data
-  separately. It is already included in the complete local bundle; do **not**
-  download it again when setting up the app.
-- Original raw MovieLens and IMDb source downloads, old models, and the
-  owner's `.env` token are **not** included. Each user supplies their own TMDb
-  token if they want posters or verified actor/company lookup.
+| Item | Source on the new PC |
+| --- | --- |
+| App code, setup scripts, pinned configuration | [GitHub Code repository](https://github.com/Mos3ad10/UNI) |
+| Final processed catalog and rating-history files | [Final dataset Release](https://github.com/Mos3ad10/UNI/releases/tag/final-dataset-2026-11-30) |
+| Selected 1.1 MB LightGBM ranker weight | Separate asset in that final dataset Release |
+| Qwen3-8B files | Reuse a verified local copy if present; otherwise download [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) at pinned revision `b968826d9c46dd6066d109eabc6255188de91218` |
 
-## 1. Check the new PC before downloading
+The original raw MovieLens and IMDb downloads, old models, and the owner's
+private `.env` token are not in the Git checkout. The final data on GitHub is
+the selected processed serving dataset. All model inference runs locally;
+Hugging Face is used only to download weights if needed.
 
-Use Windows PowerShell in VS Code or an Anaconda PowerShell Prompt. Confirm that the PC
-has a supported NVIDIA CUDA GPU, a working driver, and at least **35 GB free**
-for the Release download and restored project, plus space for the Python
-environment. The original working PC used an RTX 4070 and Python 3.10.19;
-another PC has not been validated. Run:
+## 1. Inspect the PC before installing anything
+
+Use Windows PowerShell in VS Code or an Anaconda PowerShell Prompt. Check:
 
 ```powershell
 nvidia-smi
@@ -38,15 +31,20 @@ conda --version
 Get-PSDrive -Name C
 ```
 
-Install [Git for Windows](https://git-scm.com/download/win) and
+The app needs a compatible NVIDIA CUDA GPU and driver to run Qwen locally.
+The original PC used an RTX 4070; a different GPU has not been tested. Plan
+for at least **25 GB free** if Qwen must be downloaded or copied, plus room
+for the `UNI` Python environment. Install
+[Git for Windows](https://git-scm.com/download/win) and
 [Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/install)
-if they are missing. If `conda` is unavailable only inside VS Code, open an
-Anaconda PowerShell Prompt. If the GPU or driver cannot run CUDA, stop and report that
-blocker. Do not replace Qwen with Ollama or a cloud model.
+if missing. If `conda` is unavailable only inside VS Code, use an Anaconda
+PowerShell Prompt. If CUDA hardware or driver support is missing, stop and
+report it before downloading the 15 GB model. Do not switch to Ollama or a
+cloud model.
 
-## 2. Clone the source code
+## 2. Clone the code
 
-Choose a location with enough disk space. This example uses Documents:
+Choose a folder on a drive with enough space. This example uses Documents:
 
 ```powershell
 $repoRoot = Join-Path $env:USERPROFILE 'Documents\UNI'
@@ -55,133 +53,114 @@ Set-Location -LiteralPath $repoRoot
 git status --short
 ```
 
-If that folder already exists, **inspect it before changing it**. Confirm
-`git remote -v` points to `Mos3ad10/UNI`, preserve local changes, and use
-`git pull --ff-only` only when the working tree is clean. Do not delete an
-existing project to make room.
+If `$repoRoot` already exists, inspect it first. Confirm `git remote -v`
+points to `Mos3ad10/UNI`, preserve local edits, and use `git pull --ff-only`
+only when its working tree is clean. Do not delete an existing folder.
 
-## 3. Use the `subway_rl` Python environment
+## 3. Find an existing Qwen model if there is one
 
-List the environments first:
+The setup checks the project's `models/base/Qwen3-8B` folder, common
+Documents/Downloads folders, the standard Hugging Face cache, and
+`QWEN3_8B_PATH` if set. If the model is somewhere else, note the **folder
+containing** `config.json` and the five `model-*.safetensors` shards and pass
+it with `-ExistingQwenPath` in the next step.
 
-```powershell
-conda env list
-```
+The setup verifies the pinned SHA-256 hashes before reusing any Qwen copy.
+An unrelated, incomplete, or modified Qwen folder is not accepted. The
+script may copy a verified existing model into this project, so the PC still
+needs space for that copy. If no verified copy exists, the script downloads
+the exact pinned revision from Hugging Face and verifies it afterward.
 
-If `subway_rl` already exists, use it and check that its Python version is
-3.10.x:
+## 4. Create or reuse the `UNI` environment and install dependencies
 
-```powershell
-conda run -n subway_rl python --version
-```
-
-If it does **not** exist on this PC, create it once:
-
-```powershell
-conda create -n subway_rl python=3.10.19 pip -y
-```
-
-Do not create a second environment with another name. If an existing
-`subway_rl` has an incompatible Python version or broken packages, report the
-problem before changing or removing it.
-
-## 4. Download and restore the complete bundle
-
-From the cloned repository, run this command. The script uses only Python's
-standard library. It reads the pinned public Release, downloads all 14 files,
-checks their SHA-256 digests, and restores the complete project:
+From the cloned repository, the PowerShell setup script checks whether an
+environment named `UNI` exists. If absent, it creates `UNI` with Python
+3.10.19. If present, it requires Python 3.10.x and uses that environment. It
+installs pinned CUDA PyTorch and the libraries in `pyproject.toml`, checks
+`torch.cuda.is_available()`, and then downloads any missing runtime files:
 
 ```powershell
 Set-Location -LiteralPath $repoRoot
-$bundleRoot = Join-Path $env:USERPROFILE 'Downloads\MovieRecommender_GitHub_Bundle'
-conda run -n subway_rl python -m scripts.download_full_release --destination $bundleRoot
+& .\scripts\setup_uni.ps1
 ```
 
-The download is about **16.6 GB** and may take time. A repeated command skips
-verified completed assets and resumes partial downloads. It never treats an
-incomplete asset as complete. The success message must say `Complete local
-project:` followed by the restored folder path. The restored folder is:
-
-```text
-<bundleRoot>\MovieRecommender_Friend
-```
-
-If the automatic download is blocked by the network, download the 14 attached
-files manually from the complete bundle Release into one folder, then run:
+If Qwen is in a custom folder, use:
 
 ```powershell
-conda run -n subway_rl python -m scripts.assemble_release $bundleRoot
+& .\scripts\setup_uni.ps1 -ExistingQwenPath 'D:\path\to\Qwen3-8B'
 ```
 
-Do not download GitHub's automatic “Source code (zip)” and mistake it for the
-complete bundle. Do not rename numbered model parts. On a failed extraction,
-inspect the error and any partial `MovieRecommender_Friend` folder before
-retrying; the restore script will not overwrite it.
-
-## 5. Install and check the runtime
-
-Open the **restored** project folder, not the source-only clone:
+Do not create `subway_rl` on the new PC. If PowerShell blocks scripts, run
+the same steps manually from `$repoRoot`:
 
 ```powershell
-$appRoot = Join-Path $bundleRoot 'MovieRecommender_Friend'
-Set-Location -LiteralPath $appRoot
-conda run -n subway_rl python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu118
-conda run -n subway_rl python -m pip install .
-conda run -n subway_rl python -c "import torch; print(torch.cuda.is_available())"
+conda env list
+conda create -n UNI python=3.10.19 pip -y
+conda run -n UNI python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu118
+conda run -n UNI python -m pip install .
+conda run -n UNI python -c "import torch; print(torch.cuda.is_available())"
+conda run -n UNI python -m scripts.bootstrap_new_pc
 ```
 
-The last command must print `True`. If it prints `False`, stop and report the
-GPU, driver, and PyTorch/CUDA result. Use the
-[official PyTorch installation guidance](https://pytorch.org/get-started/locally/)
-to investigate compatibility; do not silently change the pinned model or use
-a cloud substitute. The app checks the serving data, ranker, and model hashes
-when it loads them.
+Run `conda create` **only if `UNI` is absent**. If an existing `UNI` has the
+wrong Python version, inspect and report it before changing that environment.
+For a custom existing Qwen folder in the manual path, add
+`--qwen-path 'D:\path\to\Qwen3-8B'` to the last command.
+The CUDA check must print `True`. If it prints `False`, inspect the driver and
+the [official PyTorch installation guidance](https://pytorch.org/get-started/locally/);
+do not silently change the Qwen model or use a cloud substitute.
 
-## 6. Optional TMDb token
+The asset setup downloads the final dataset TAR and the separate ranker file
+from GitHub, verifies the dataset manifest and ranker hash, and installs them
+under this clone's `data/processed/` and `models/all_ratings_ranker/`. If
+Qwen is not already verified locally, it downloads the pinned Hugging Face
+snapshot into `models/base/Qwen3-8B/`. It does **not** need to download the
+16.6 GB complete-bundle Release.
 
-General movie chat runs without a token. Posters and verified actor/company
+To verify the installed files again without downloading:
+
+```powershell
+conda run -n UNI python -m scripts.bootstrap_new_pc --check-only
+```
+
+The result must show `final_dataset=True`, `ranker=True`, and
+`qwen_verified=True`.
+
+## 5. Optional TMDb token
+
+General movie chat works without a token. Posters and verified actor/company
 requests need the new user's own
 [TMDb API Read Access Token](https://www.themoviedb.org/settings/api). If the
-user wants those features, create `MovieRecommender_Friend\.env` locally with:
+user wants those features, create a private `.env` in `$repoRoot` containing:
 
 ```text
 TMDB_READ_ACCESS_TOKEN=the_new_users_token
 ```
 
-Never commit, upload, or print the actual token. The `.env` file is ignored by
-Git. If no token is available, explain that those TMDb-backed features are
-unavailable; do not claim they were tested.
+Never commit, upload, or print the real token. If no token is available,
+report that the TMDb-backed features were not tested.
 
-## 7. Start and test the app
+## 6. Run and test locally
 
-From `$appRoot`:
-
-```powershell
-conda run -n subway_rl python -m scripts.start_test_ui --no-open
-```
-
-Open <http://127.0.0.1:8501> in the PC's browser. Try a simple request such
-as “Give me the top five films in 2024.” The first request may take longer
-while the local Qwen model loads. If the app fails, inspect
-`.cache\ui_preview\api.txt`, `ui.txt`, and `posters.txt` inside `$appRoot`.
-The launcher uses local ports 8000 and 8501; the poster helper uses its
-configured local port when a TMDb token is present.
-
-For an extra code check after installation, install the pinned test tools and
-run the project suite:
+From `$repoRoot`:
 
 ```powershell
-conda run -n subway_rl python -m pip install pytest==9.1.1 httpx==0.28.1
-conda run -n subway_rl python -m pytest -q
+conda run -n UNI python -m scripts.start_test_ui --no-open
 ```
 
-Report the actual result on this PC. Do not reuse the original PC's test
-result as proof of this installation.
+Open <http://127.0.0.1:8501> on that PC and try “Give me the top five films
+in 2024.” The first request may take longer while the local Qwen model loads.
+If startup fails, inspect `.cache\ui_preview\api.txt`, `ui.txt`, and
+`posters.txt`. The launcher uses local ports 8000 and 8501.
 
-## Agent handoff
+For an additional code check, install the pinned test tools in `UNI` and run:
 
-When finished, tell the user the restored folder path, GPU and CUDA result,
-whether all Release assets verified, whether the app answered a request, and
-any missing TMDb-only features or blockers. Keep all model inference local.
-Do not retrain models, alter the dataset, or delete existing files as part of
-the transfer.
+```powershell
+conda run -n UNI python -m pip install pytest==9.1.1 httpx==0.28.1
+conda run -n UNI python -m pytest -q
+```
+
+Report the restored paths, GPU and CUDA result, whether the final dataset,
+ranker, and Qwen hashes verified, whether the app answered a request, and any
+TMDb-only limitations. Do not claim success based on tests from the original
+PC. Do not retrain models or delete files as part of this transfer.

@@ -1,5 +1,17 @@
 # Current status
 
+**New-PC setup update (30 November 2026):** The new guide now uses a Conda
+environment named `UNI` on the receiving PC. It installs the pinned Python
+and project libraries, obtains the final processed dataset plus the selected
+1,128,299-byte ranker from the GitHub dataset Release, and verifies a local
+Qwen3-8B copy before downloading the pinned revision from Hugging Face if
+needed. The original PC's `subway_rl` environment was not changed. On this
+PC, the asset setup reused all three verified local assets; three small-file
+bootstrap tests and the full clean-copy suite passed. A real download and
+start on another PC remain untested. See
+[new-PC setup evidence](reports/new_pc_setup_evidence.md).
+
+
 **GitHub transfer (30 November 2026):** Source code and the new-PC setup guide
 are in `Mos3ad10/UNI`. The public complete-bundle Release has 14 verified
 assets: the core archive with the final processed serving data and selected
@@ -34,8 +46,10 @@ aggregate popularity as the no-order, no-title-preference fallback. A named-film
 titles now use temporary positive/negative signals and the all-ratings ranker.
 Other text keeps content ranking. The local
 Qwen3-8B snapshot interprets chat messages only and is verified by SHA-256
-before lazy loading. No Qwen reranking is active. The current suite has
-**60 passed, 1 existing dependency warning**; Ruff lint and formatting pass.
+before lazy loading. No Qwen reranking is active. The original project's
+historical suite reported 60 passed. The clean portable copy now has **53
+passed, 1 existing dependency warning** after three new setup checks; Ruff
+lint and formatting pass.
 
 **Tom Holland / Spider-Man correction:** LOCAL QWEN SMOKE PASSED.
 “Excluding the Spiderman movies” now filters matching film titles before

@@ -5,13 +5,16 @@ and project reports. The Git checkout excludes the catalog, ratings, trained
 LightGBM weight, and pinned local Qwen3-8B model. The complete runnable copy
 is packaged in the [full local bundle release](https://github.com/Mos3ad10/UNI/releases/tag/full-local-bundle-2026-11-29).
 For a new PC, follow the [step-by-step setup guide](SETUP_ON_ANOTHER_PC.md).
+It creates or reuses an environment named `UNI`, installs the pinned libraries,
+gets the final dataset and selected ranker from GitHub, and reuses a verified
+Qwen copy or downloads the pinned model from Hugging Face.
 The [final processed dataset](DATASET.md) is also available as a separate
 GitHub Release download; original raw source downloads are not included.
 Old ALS, FAISS, embedding, training, and experiment weights were left out of
 that bundle. No cloud LLM or Ollama is used.
 
-For a runnable copy, clone this repository and use Python 3.10 or later to
-download, verify, and restore the pinned Release automatically:
+The original complete bundle is still available as a fallback. From a cloned
+repository, this command downloads, verifies, and restores that bundle:
 
 ```powershell
 python -m scripts.download_full_release

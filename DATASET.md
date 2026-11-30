@@ -23,6 +23,11 @@ selected version directory. The selected directory contains:
 | `serving_manifest.json` | SHA-256 hashes for the four required serving Parquet files. |
 | `manifest.json` | Bundle provenance and selection metadata. |
 
+The Release also has a separate 1,128,299-byte companion asset,
+`grid_32ca5ec2cd5744a1.txt`: the selected LightGBM ranker weight. It is
+**not** inside the dataset TAR. The new-PC setup downloads it and verifies
+the SHA-256 pinned in `configs/all_ratings_ranker.yaml`.
+
 To inspect the data separately on Windows, download the archive and its
 `SHA256SUMS.txt` file from the standalone Release. Verify the archive's SHA-256
 before extraction, then extract into an empty folder:
@@ -42,10 +47,12 @@ The checksum check must pass before extraction. The command creates
 `Documents\MovieRecommender_Final_Dataset\data\processed\course_cascade`;
 choose another empty destination if that path already exists. For a runnable
 app, use [SETUP_ON_ANOTHER_PC.md](SETUP_ON_ANOTHER_PC.md) instead. It downloads
-the full bundle, so there is no reason to download this dataset twice.
+this dataset and the ranker into the correct project folders, then checks for
+Qwen locally before downloading the pinned Hugging Face snapshot if needed.
 
 This is the **final processed serving dataset**, not the original raw
-MovieLens or IMDb source downloads. The selected LightGBM weight and Qwen3-8B
-weights are models, not dataset files; they are in the complete bundle. The
+MovieLens or IMDb source downloads. The selected LightGBM and Qwen3-8B
+weights are models, not dataset files; the ranker is a separate asset here
+and both models are also in the complete bundle. The
 catalog has MovieLens and IMDb-derived information. Review their linked terms
 in [README.md](README.md) before redistribution.

@@ -2,7 +2,9 @@
 
 If you are downloading from GitHub on another PC, start with
 [SETUP_ON_ANOTHER_PC.md](SETUP_ON_ANOTHER_PC.md). A Git clone contains source
-code only; that guide downloads and verifies the full runnable Release.
+code only; that guide creates the `UNI` environment, gets the final data and
+ranker from GitHub, and checks or downloads Qwen from Hugging Face. The
+`subway_rl` commands below describe the original PC's existing environment.
 
 ## On your Windows PC
 
