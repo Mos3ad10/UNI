@@ -1,0 +1,18 @@
+{
+  "source": "deterministic synthetic project rules and current chat cases",
+  "splits": {
+    "test": {
+      "rows": 16,
+      "sha256": "29e7cf2a9ca45d1d69d2052c6dd04dc1821e1e21511685673e3baf2a3f0a4896"
+    },
+    "train": {
+      "rows": 110,
+      "sha256": "9713170a6c5d7129a6e9b1223b57836e6d36cc312f38cf33f57bb0ae81a5d06d"
+    },
+    "validation": {
+      "rows": 16,
+      "sha256": "ee158e77240d969d2bdc65eef56b48f7b8e326e0b3b7e7a164ebc80829368a3f"
+    }
+  },
+  "version": 1
+}

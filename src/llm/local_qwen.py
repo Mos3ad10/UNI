@@ -7,6 +7,8 @@ from src.common.config import ROOT
 from src.common.io import sha256_file
 
 MODEL_DIR = ROOT / "models/base/Qwen3-8B"
+PROMPT_DEMOS = ROOT / "configs/qwen_prompt_demos.json"
+PROMPT_DEMOS_SHA256 = "a19f072aaa4cd6014c60e98e3db81cc7bea33c7fbfcb8327770615376e1ec3b5"
 REVISION = "b968826d9c46dd6066d109eabc6255188de91218"
 MODEL_HASHES = {
     "config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
@@ -158,6 +160,11 @@ class LocalQwen:
         self.tokenizer, self.model = tokenizer, model
 
     def parse(self, message, state, previous_movies):
+        if not PROMPT_DEMOS.is_file() or sha256_file(PROMPT_DEMOS) != PROMPT_DEMOS_SHA256:
+            raise RuntimeError("The selected Qwen prompt examples failed verification")
+        demos = json.loads(PROMPT_DEMOS.read_text(encoding="utf-8"))
+        if len(demos) != 2 or any(set(demo) != {"context_json", "patch_json"} for demo in demos):
+            raise RuntimeError("The selected Qwen prompt examples have an invalid format")
         self.load()
         import torch
 
@@ -166,11 +173,13 @@ class LocalQwen:
             "previous_movies": [f"{i}. {title}" for i, title in enumerate(previous_movies, 1)],
             "new_message": message,
         }
+        messages = [{"role": "system", "content": SYSTEM}]
+        for demo in demos:
+            messages.append({"role": "user", "content": demo["context_json"]})
+            messages.append({"role": "assistant", "content": demo["patch_json"]})
+        messages.append({"role": "user", "content": json.dumps(context, ensure_ascii=False)})
         prompt = self.tokenizer.apply_chat_template(
-            [
-                {"role": "system", "content": SYSTEM},
-                {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
-            ],
+            messages,
             tokenize=False,
             add_generation_prompt=True,
             enable_thinking=False,

@@ -110,6 +110,13 @@ the reply says how many were found. The conversation is temporary browser-
 session state; starting a new conversation clears it. The interface reports model errors
 rather than silently substituting a different language model.
 
+The deployed request parser may include selected few-shot examples from
+`configs/qwen_prompt_demos.json`. Verify that file's pinned SHA-256 before
+inference. Prompt optimization uses the same local Qwen model and synthetic
+request labels, logs prompt candidates and per-request trials in plain text,
+and only promotes a candidate after a validation improvement and a non-worse
+held-out result. DSPy is an offline development tool, not a serving dependency.
+
 Step 2 acceptance: verify local Qwen parsing on representative requests;
 verify follow-up constraints persist, unsupported output is rejected, film
 details come from the verified catalog, the requested count and order are

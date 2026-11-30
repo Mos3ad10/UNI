@@ -1,0 +1,329 @@
+{
+  "dspy_version": "3.5.0",
+  "qwen_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "baseline_prompt_sha256": "9a8d8d0be96085d466d0481f34884650ca6aab363ba4b5fd38132ad71c5aca56",
+  "candidate_prompt_sha256": "662f2297d06e0c90a74bfc2dfab040891d1f8755fbdb95b36fbc218b90593a0d",
+  "selected_demos": [
+    {
+      "context_json": "{\"current_preferences\": {\"actor_name\": null, \"company_name\": null, \"constraints\": {\"genres_all\": [], \"imdb_max\": null, \"imdb_min\": null, \"runtime_max\": null, \"runtime_min\": null, \"year_max\": null, \"year_min\": null}, \"disliked_titles\": [], \"excluded_genres\": [], \"excluded_title_terms\": [], \"include_estimated_runtime\": false, \"liked_titles\": [], \"limit\": 10, \"ordering\": \"recommended\", \"semantic_query\": null, \"similar_to_movie_id\": null}, \"previous_movies\": [], \"new_message\": \"I liked Ratatouille and Coco but not Turning Red\"}",
+      "patch_json": "{\"disliked_titles\": [{\"kind\": \"film\", \"title\": \"Turning Red\"}], \"liked_titles\": [{\"kind\": \"film\", \"title\": \"Ratatouille\"}, {\"kind\": \"film\", \"title\": \"Coco\"}], \"reset\": true}"
+    },
+    {
+      "context_json": "{\"current_preferences\": {\"actor_name\": null, \"company_name\": null, \"constraints\": {\"genres_all\": [], \"imdb_max\": null, \"imdb_min\": null, \"runtime_max\": null, \"runtime_min\": null, \"year_max\": null, \"year_min\": null}, \"disliked_titles\": [], \"excluded_genres\": [], \"excluded_title_terms\": [], \"include_estimated_runtime\": false, \"liked_titles\": [], \"limit\": 10, \"ordering\": \"recommended\", \"semantic_query\": null, \"similar_to_movie_id\": null}, \"previous_movies\": [], \"new_message\": \"Nothing with an IMDb rating above 8\"}",
+      "patch_json": "{\"imdb_max\": 8}"
+    }
+  ],
+  "baseline_validation": {
+    "exact": 14,
+    "total": 16,
+    "rows": [
+      {
+        "message": "Give me the top five action movies in 2020",
+        "exact": true
+      },
+      {
+        "message": "Show me three comedies from 2015 to 2019",
+        "exact": true
+      },
+      {
+        "message": "I enjoyed The Matrix but hated Titanic; what next?",
+        "exact": true
+      },
+      {
+        "message": "If I liked Friends but disliked How I Met Your Mother, what next?",
+        "exact": true
+      },
+      {
+        "message": "I want a film like Rambo",
+        "exact": true
+      },
+      {
+        "message": "No horror this time",
+        "exact": true
+      },
+      {
+        "message": "Make it four",
+        "exact": true
+      },
+      {
+        "message": "What's film 2 about?",
+        "exact": true
+      },
+      {
+        "message": "Rating from 7 to 8",
+        "exact": true
+      },
+      {
+        "message": "Find the newest five dramas",
+        "exact": true
+      },
+      {
+        "message": "Give me five movies in 2024, regardless of genre",
+        "exact": true
+      },
+      {
+        "message": "Top rated Tom Holland movies without the Spider-Man films",
+        "exact": true
+      },
+      {
+        "message": "What should I watch if I loved Ratatouille and Coco but disliked Turning Red?",
+        "exact": false
+      },
+      {
+        "message": "Just the five least rated ones now",
+        "exact": true
+      },
+      {
+        "message": "Three A24 movies after 2015",
+        "exact": true
+      },
+      {
+        "message": "No titles with IMDb above 8",
+        "exact": false
+      }
+    ]
+  },
+  "candidate_validation": {
+    "exact": 16,
+    "total": 16,
+    "rows": [
+      {
+        "message": "Give me the top five action movies in 2020",
+        "exact": true
+      },
+      {
+        "message": "Show me three comedies from 2015 to 2019",
+        "exact": true
+      },
+      {
+        "message": "I enjoyed The Matrix but hated Titanic; what next?",
+        "exact": true
+      },
+      {
+        "message": "If I liked Friends but disliked How I Met Your Mother, what next?",
+        "exact": true
+      },
+      {
+        "message": "I want a film like Rambo",
+        "exact": true
+      },
+      {
+        "message": "No horror this time",
+        "exact": true
+      },
+      {
+        "message": "Make it four",
+        "exact": true
+      },
+      {
+        "message": "What's film 2 about?",
+        "exact": true
+      },
+      {
+        "message": "Rating from 7 to 8",
+        "exact": true
+      },
+      {
+        "message": "Find the newest five dramas",
+        "exact": true
+      },
+      {
+        "message": "Give me five movies in 2024, regardless of genre",
+        "exact": true
+      },
+      {
+        "message": "Top rated Tom Holland movies without the Spider-Man films",
+        "exact": true
+      },
+      {
+        "message": "What should I watch if I loved Ratatouille and Coco but disliked Turning Red?",
+        "exact": true
+      },
+      {
+        "message": "Just the five least rated ones now",
+        "exact": true
+      },
+      {
+        "message": "Three A24 movies after 2015",
+        "exact": true
+      },
+      {
+        "message": "No titles with IMDb above 8",
+        "exact": true
+      }
+    ]
+  },
+  "baseline_test": {
+    "exact": 15,
+    "total": 16,
+    "rows": [
+      {
+        "message": "Could you show five thrillers released in 2017?",
+        "exact": false,
+        "reason": "The language model returned an unsupported preference"
+      },
+      {
+        "message": "Give me the least three comedy films on 2020",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "I loved Inception and Memento, but didn't like Titanic. Any ideas?",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "If I liked Friends and Fresh Prince of Bel-Air but disliked How I Met Your Mother, what next?",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Suggest one movie like The Matrix",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Without Comedy, please",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Now just two",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "What is film 3 about?",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Nothing above an IMDb 6",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Which are the oldest four sci-fi films?",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "The five best movies made in 2024",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Find three films starring Tom Hanks, excluding the Toy Story movies",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "I enjoyed Coco but didn't enjoy Turning Red; suggest a movie",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Now show the lowest five",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Four Pixar movies from 2020 onward",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Drama films between 7 and 10 on IMDb",
+        "exact": true,
+        "reason": "exact"
+      }
+    ]
+  },
+  "candidate_test": {
+    "exact": 16,
+    "total": 16,
+    "rows": [
+      {
+        "message": "Could you show five thrillers released in 2017?",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Give me the least three comedy films on 2020",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "I loved Inception and Memento, but didn't like Titanic. Any ideas?",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "If I liked Friends and Fresh Prince of Bel-Air but disliked How I Met Your Mother, what next?",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Suggest one movie like The Matrix",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Without Comedy, please",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Now just two",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "What is film 3 about?",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Nothing above an IMDb 6",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Which are the oldest four sci-fi films?",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "The five best movies made in 2024",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Find three films starring Tom Hanks, excluding the Toy Story movies",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "I enjoyed Coco but didn't enjoy Turning Red; suggest a movie",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Now show the lowest five",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Four Pixar movies from 2020 onward",
+        "exact": true,
+        "reason": "exact"
+      },
+      {
+        "message": "Drama films between 7 and 10 on IMDb",
+        "exact": true,
+        "reason": "exact"
+      }
+    ]
+  },
+  "promotion_eligible": true
+}

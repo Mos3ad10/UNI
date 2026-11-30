@@ -15,6 +15,14 @@ GitHub Release download; original raw source downloads are not included.
 Old ALS, FAISS, embedding, training, and experiment weights were left out of
 that bundle. No cloud LLM or Ollama is used.
 
+The selected Qwen request prompt includes two DSPy-selected examples. The
+plain-text [prompt trial history](reports/dspy_prompt_trials.txt) records the
+baseline, candidate prompts, per-request outcomes and interrupted attempts.
+To reproduce the optional prompt experiment, install `dspy==3.5.0` in the
+existing project environment, run `python -m scripts.build_dspy_request_dataset`,
+then run `python -m scripts.optimize_qwen_prompt --demos 2`. The app itself does
+not need DSPy installed.
+
 The original complete bundle is still available as a fallback. From a cloned
 repository, this command downloads, verifies, and restores that bundle:
 

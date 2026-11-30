@@ -1,0 +1,10 @@
+[
+  {
+    "context_json": "{\"current_preferences\": {\"actor_name\": null, \"company_name\": null, \"constraints\": {\"genres_all\": [], \"imdb_max\": null, \"imdb_min\": null, \"runtime_max\": null, \"runtime_min\": null, \"year_max\": null, \"year_min\": null}, \"disliked_titles\": [], \"excluded_genres\": [], \"excluded_title_terms\": [], \"include_estimated_runtime\": false, \"liked_titles\": [], \"limit\": 10, \"ordering\": \"recommended\", \"semantic_query\": null, \"similar_to_movie_id\": null}, \"previous_movies\": [], \"new_message\": \"I liked Ratatouille and Coco but not Turning Red\"}",
+    "patch_json": "{\"disliked_titles\": [{\"kind\": \"film\", \"title\": \"Turning Red\"}], \"liked_titles\": [{\"kind\": \"film\", \"title\": \"Ratatouille\"}, {\"kind\": \"film\", \"title\": \"Coco\"}], \"reset\": true}"
+  },
+  {
+    "context_json": "{\"current_preferences\": {\"actor_name\": null, \"company_name\": null, \"constraints\": {\"genres_all\": [], \"imdb_max\": null, \"imdb_min\": null, \"runtime_max\": null, \"runtime_min\": null, \"year_max\": null, \"year_min\": null}, \"disliked_titles\": [], \"excluded_genres\": [], \"excluded_title_terms\": [], \"include_estimated_runtime\": false, \"liked_titles\": [], \"limit\": 10, \"ordering\": \"recommended\", \"semantic_query\": null, \"similar_to_movie_id\": null}, \"previous_movies\": [], \"new_message\": \"Nothing with an IMDb rating above 8\"}",
+    "patch_json": "{\"imdb_max\": 8}"
+  }
+]

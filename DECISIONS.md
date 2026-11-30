@@ -1,5 +1,23 @@
 # Decisions for the active cascade project
 
+## ADR-052: DSPy-selected few-shot request prompt
+
+- **Authorization:** 30 November 2026. The viewer requested prompt enhancement
+  using DSPy and a preserved plain-text history of prompt trials.
+- **Selection:** Use local DSPy 3.5.0 to compare the current Qwen3-8B request
+  prompt with two labeled few-shot examples. Keep the original system rules,
+  model revision, weights, dataset and recommender. Pin the two selected
+  examples in `configs/qwen_prompt_demos.json` by SHA-256 and load them as
+  prior user/assistant turns before each current request. DSPy is used only
+  for offline selection; the serving app does not import it.
+- **Evidence and limit:** Exact validated-state accuracy improved from 14/16
+  to 16/16 on a small synthetic validation split and from 15/16 to 16/16 on
+  the held-out synthetic split. A live parser smoke passed two representative
+  requests. This does not estimate accuracy on real users. Preserve full
+  candidate and per-request logs in `reports/dspy_prompt_trials.txt`; see
+  `reports/dspy_prompt_evidence.md`.
+
+
 ## ADR-051: Run the same Qwen weights on a CPU when CUDA is absent
 
 - **Authorization:** 30 November 2026. The viewer wants the project to run on

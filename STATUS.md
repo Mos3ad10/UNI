@@ -1,5 +1,19 @@
 # Current status
 
+**DSPy prompt selection (30 November 2026):** The local Qwen request parser now
+uses two SHA-256-pinned few-shot examples selected by DSPy 3.5.0. On 16 small
+synthetic validation requests, exact validated-state accuracy was 14/16 for
+the previous prompt and 16/16 for the selected one. The held-out synthetic
+test was 15/16 versus 16/16, respectively. A live local Qwen smoke request
+correctly separated Ratatouille/Coco likes from a Turning Red dislike and
+read an IMDb ceiling of 8. These are small synthetic and example checks, not
+real-user accuracy. All candidate prompts and per-request trials, including
+two interrupted optimizer attempts, are in
+[the plain-text history](reports/dspy_prompt_trials.txt). See
+[prompt evidence](reports/dspy_prompt_evidence.md). The clean-copy suite now
+has **56 passed, 1 existing dependency warning**; Ruff lint and formatting pass.
+
+
 **CPU-capable transfer update (30 November 2026):** The new-PC installer now
 selects pinned CPU PyTorch when no working NVIDIA driver is detected, and the
 local Qwen loader uses the same verified 4-bit Qwen3-8B weights on CPU when
@@ -58,8 +72,8 @@ titles now use temporary positive/negative signals and the all-ratings ranker.
 Other text keeps content ranking. The local
 Qwen3-8B snapshot interprets chat messages only and is verified by SHA-256
 before lazy loading. No Qwen reranking is active. The original project's
-historical suite reported 60 passed. The clean portable copy now has **54
-passed, 1 existing dependency warning** after setup and CPU checks; Ruff
+historical suite reported 60 passed. The clean portable copy now has **56
+passed, 1 existing dependency warning** after setup, CPU and prompt checks; Ruff
 lint and formatting pass.
 
 **Tom Holland / Spider-Man correction:** LOCAL QWEN SMOKE PASSED.

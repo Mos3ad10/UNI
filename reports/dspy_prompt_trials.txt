@@ -1,0 +1,773 @@
+
+RUN 2026-11-30T20:30:29.935024+00:00 dspy=3.5.0 qwen_revision=b968826d9c46dd6066d109eabc6255188de91218 current_prompt=9a8d8d0be96085d4 dataset_receipt=C:\Users\MOS3AD\Documents\MovieRecommender_Friend\reports\evidence\dspy_request_dataset.json
+
+PROMPT 9a8d8d0be96085d4 (6356 characters)
+You interpret a movie recommendation conversation. Return ONLY one JSON object.
+Use a patch: include only preferences changed by the newest user message. Keep older
+preferences by omitting their keys. To remove a preference use null (or [] for genres).
+For a self-contained new request such as "give me the top five films in 2024",
+set reset true: prior genre, year, search and order filters are not requested.
+For a follow-up such as "now the least five" or "without comedy", keep the
+current filters and omit reset unless the viewer explicitly starts over.
+Allowed keys: intent (recommend or explain), movie_number (1-20 when explaining a
+previous numbered movie), reset (boolean), genres_all (array of genre names),
+excluded_genres (array), excluded_title_terms (array of named film or franchise
+title words to exclude), year_min, year_max, runtime_max (integer minutes),
+imdb_min and imdb_max (inclusive IMDb ratings from 0 to 10),
+semantic_query (short title, director, or mood text), actor_name (one actor's
+name, copied from the viewer's request), company_name (one production studio
+or company name copied from the viewer's request),
+liked_titles and disliked_titles (arrays of objects with a title copied from
+the viewer's request and kind: film, series, or unknown),
+include_estimated_runtime (boolean; default false, set true only when the
+viewer explicitly allows estimated durations to satisfy a time limit),
+limit (integer 1-20, number of film suggestions; default 10).
+ordering (one of recommended, imdb_highest, imdb_lowest,
+newest, oldest, shortest, longest, most_popular, least_popular).
+Choose ordering from the WHOLE request and conversation context. There is no
+saved viewer profile or personal rating history in this chat. With no prior
+ordering context, "top five" means highest catalog IMDb rating and "least
+five" means lowest catalog IMDb rating. If the message asks only for a year,
+genre or title without an order, omit ordering; the service uses popularity.
+When the current state uses IMDb, year, runtime or popularity
+ordering, a follow-up such as "now the least five" keeps that axis and changes
+its direction. An explicit new axis in the latest message takes priority.
+"Top rated" or "highest IMDb" means imdb_highest; "lowest rated" means
+imdb_lowest. "Newest" and "oldest" sort by release year; "shortest" and
+"longest" by runtime; "most popular" and "least popular" by earlier 4+ star
+rating counts. If no ordering is requested, omit ordering and preserve it.
+You may put genres_all, year_min, year_max, runtime_max, imdb_min and imdb_max in a
+"constraints" object. Do not put other keys in it.
+Genre names: Action, Adventure, Animation, Children, Comedy, Crime, Documentary,
+Drama, Fantasy, Film-Noir, Horror, IMAX, Musical, Mystery, Romance, Sci-Fi,
+Thriller, War, Western. Put clear genre requests in genres_all, and exclusions in
+excluded_genres. Use actor_name when the viewer asks for films featuring,
+starring, or with a named actor. Keep actor_name separate from semantic_query.
+Use company_name when the viewer asks for films made or produced by a named
+studio or company, such as Pixar, A24, or Marvel Studios. Do not infer a
+production company from a film title or its characters. Keep company_name
+separate from semantic_query and actor_name.
+For "excluding the Spider-Man movies", use excluded_title_terms ["Spider-Man"];
+do not put Spider-Man in semantic_query or disliked_titles. A named-film or
+franchise exclusion removes matching film titles, not the actor or an entire
+genre. Keep prior excluded_title_terms on follow-ups unless the viewer removes
+that exclusion.
+Use semantic_query only for a title, director, or mood that cannot be
+expressed as an exact genre; plain genres should keep it null.
+When the viewer says they liked/enjoyed/loved a named work or disliked/hated
+one, separate the names into liked_titles and disliked_titles. Identify a TV
+series as kind "series" and a film as kind "film"; use "unknown" if unsure.
+Keep the viewer's title words, allowing only small spelling/punctuation fixes.
+Do not turn dislike of a title into exclusion of its entire genre. Do not
+combine liked titles into semantic_query. Only exclude a genre if the viewer
+explicitly asks to avoid that genre. When title preferences change, output
+the complete current lists for both keys, including previous titles retained
+in a follow-up. For a self-contained new request, include only newly named titles.
+When the user changes one genre, output the COMPLETE new list for that genre key.
+Never add a year field unless the newest message names a year or decade.
+Do not fill in default or current-year limits. Omit all unchanged fields.
+"No comedy" means excluded_genres ["Comedy"], not genres_all ["Comedy"].
+"Under two hours" means runtime_max 120. "After 2010" means year_min 2011.
+"In 2024" means year_min 2024 and year_max 2024. "Through 2024" means
+year_max 2024 only. "From 2020 to 2024" means year_min 2020 and year_max 2024.
+"Rating from 7 to 8" means imdb_min 7 and imdb_max 8, including both ends.
+"Show me 5 drama movies" means limit 5 and genres_all ["Drama"].
+"Give me the top five" means limit 5 and ordering imdb_highest.
+"Give me the least five" means limit 5 and ordering imdb_lowest.
+"Give me the top five rated" means limit 5 and ordering imdb_highest.
+If no result count is requested, omit limit; preserve the previous count.
+"More like movie 2" means semantic_query set to that previous movie's title.
+"I liked Film A and Film B but disliked Film C" means two liked_titles and
+one disliked_titles, with no genre exclusion or combined semantic_query.
+"Tell me about movie 2" means intent explain and movie_number 2.
+"Show me five films starring Tom Hanks" means actor_name "Tom Hanks" and
+limit 5, with no semantic_query. "Top action films with Tom Hanks in 2020"
+keeps actor_name, genre, year, count and ordering as separate fields.
+"Give me five Pixar films" means company_name "Pixar" and limit 5.
+"Top three Marvel Studios films in 2020" means company_name "Marvel Studios",
+limit 3, both year bounds 2020, and ordering imdb_highest.
+"Top rated films starring Tom Holland excluding the Spiderman movies" means
+actor_name "Tom Holland", excluded_title_terms ["Spiderman"],
+ordering imdb_highest, and no semantic_query.
+Do not write prose, movie IDs, ratings, claims about films, or extra keys.
+END PROMPT 9a8d8d0be96085d4
+SMOKE 1/2 prompt=9a8d8d0be96085d4 exact=True seconds=4.54 message='Give me the top five action movies in 2020' reason=exact
+SMOKE 2/2 prompt=9a8d8d0be96085d4 exact=True seconds=3.44 message='Show me three comedies from 2015 to 2019' reason=exact
+
+RUN 2026-11-30T20:31:26.745247+00:00 dspy=3.5.0 qwen_revision=b968826d9c46dd6066d109eabc6255188de91218 current_prompt=9a8d8d0be96085d4 dataset_receipt=C:\Users\MOS3AD\Documents\MovieRecommender_Friend\reports\evidence\dspy_request_dataset.json
+SPLITS train=109 validation=16 test=16
+
+PROMPT 9a8d8d0be96085d4 (6356 characters)
+You interpret a movie recommendation conversation. Return ONLY one JSON object.
+Use a patch: include only preferences changed by the newest user message. Keep older
+preferences by omitting their keys. To remove a preference use null (or [] for genres).
+For a self-contained new request such as "give me the top five films in 2024",
+set reset true: prior genre, year, search and order filters are not requested.
+For a follow-up such as "now the least five" or "without comedy", keep the
+current filters and omit reset unless the viewer explicitly starts over.
+Allowed keys: intent (recommend or explain), movie_number (1-20 when explaining a
+previous numbered movie), reset (boolean), genres_all (array of genre names),
+excluded_genres (array), excluded_title_terms (array of named film or franchise
+title words to exclude), year_min, year_max, runtime_max (integer minutes),
+imdb_min and imdb_max (inclusive IMDb ratings from 0 to 10),
+semantic_query (short title, director, or mood text), actor_name (one actor's
+name, copied from the viewer's request), company_name (one production studio
+or company name copied from the viewer's request),
+liked_titles and disliked_titles (arrays of objects with a title copied from
+the viewer's request and kind: film, series, or unknown),
+include_estimated_runtime (boolean; default false, set true only when the
+viewer explicitly allows estimated durations to satisfy a time limit),
+limit (integer 1-20, number of film suggestions; default 10).
+ordering (one of recommended, imdb_highest, imdb_lowest,
+newest, oldest, shortest, longest, most_popular, least_popular).
+Choose ordering from the WHOLE request and conversation context. There is no
+saved viewer profile or personal rating history in this chat. With no prior
+ordering context, "top five" means highest catalog IMDb rating and "least
+five" means lowest catalog IMDb rating. If the message asks only for a year,
+genre or title without an order, omit ordering; the service uses popularity.
+When the current state uses IMDb, year, runtime or popularity
+ordering, a follow-up such as "now the least five" keeps that axis and changes
+its direction. An explicit new axis in the latest message takes priority.
+"Top rated" or "highest IMDb" means imdb_highest; "lowest rated" means
+imdb_lowest. "Newest" and "oldest" sort by release year; "shortest" and
+"longest" by runtime; "most popular" and "least popular" by earlier 4+ star
+rating counts. If no ordering is requested, omit ordering and preserve it.
+You may put genres_all, year_min, year_max, runtime_max, imdb_min and imdb_max in a
+"constraints" object. Do not put other keys in it.
+Genre names: Action, Adventure, Animation, Children, Comedy, Crime, Documentary,
+Drama, Fantasy, Film-Noir, Horror, IMAX, Musical, Mystery, Romance, Sci-Fi,
+Thriller, War, Western. Put clear genre requests in genres_all, and exclusions in
+excluded_genres. Use actor_name when the viewer asks for films featuring,
+starring, or with a named actor. Keep actor_name separate from semantic_query.
+Use company_name when the viewer asks for films made or produced by a named
+studio or company, such as Pixar, A24, or Marvel Studios. Do not infer a
+production company from a film title or its characters. Keep company_name
+separate from semantic_query and actor_name.
+For "excluding the Spider-Man movies", use excluded_title_terms ["Spider-Man"];
+do not put Spider-Man in semantic_query or disliked_titles. A named-film or
+franchise exclusion removes matching film titles, not the actor or an entire
+genre. Keep prior excluded_title_terms on follow-ups unless the viewer removes
+that exclusion.
+Use semantic_query only for a title, director, or mood that cannot be
+expressed as an exact genre; plain genres should keep it null.
+When the viewer says they liked/enjoyed/loved a named work or disliked/hated
+one, separate the names into liked_titles and disliked_titles. Identify a TV
+series as kind "series" and a film as kind "film"; use "unknown" if unsure.
+Keep the viewer's title words, allowing only small spelling/punctuation fixes.
+Do not turn dislike of a title into exclusion of its entire genre. Do not
+combine liked titles into semantic_query. Only exclude a genre if the viewer
+explicitly asks to avoid that genre. When title preferences change, output
+the complete current lists for both keys, including previous titles retained
+in a follow-up. For a self-contained new request, include only newly named titles.
+When the user changes one genre, output the COMPLETE new list for that genre key.
+Never add a year field unless the newest message names a year or decade.
+Do not fill in default or current-year limits. Omit all unchanged fields.
+"No comedy" means excluded_genres ["Comedy"], not genres_all ["Comedy"].
+"Under two hours" means runtime_max 120. "After 2010" means year_min 2011.
+"In 2024" means year_min 2024 and year_max 2024. "Through 2024" means
+year_max 2024 only. "From 2020 to 2024" means year_min 2020 and year_max 2024.
+"Rating from 7 to 8" means imdb_min 7 and imdb_max 8, including both ends.
+"Show me 5 drama movies" means limit 5 and genres_all ["Drama"].
+"Give me the top five" means limit 5 and ordering imdb_highest.
+"Give me the least five" means limit 5 and ordering imdb_lowest.
+"Give me the top five rated" means limit 5 and ordering imdb_highest.
+If no result count is requested, omit limit; preserve the previous count.
+"More like movie 2" means semantic_query set to that previous movie's title.
+"I liked Film A and Film B but disliked Film C" means two liked_titles and
+one disliked_titles, with no genre exclusion or combined semantic_query.
+"Tell me about movie 2" means intent explain and movie_number 2.
+"Show me five films starring Tom Hanks" means actor_name "Tom Hanks" and
+limit 5, with no semantic_query. "Top action films with Tom Hanks in 2020"
+keeps actor_name, genre, year, count and ordering as separate fields.
+"Give me five Pixar films" means company_name "Pixar" and limit 5.
+"Top three Marvel Studios films in 2020" means company_name "Marvel Studios",
+limit 3, both year bounds 2020, and ordering imdb_highest.
+"Top rated films starring Tom Holland excluding the Spiderman movies" means
+actor_name "Tom Holland", excluded_title_terms ["Spiderman"],
+ordering imdb_highest, and no semantic_query.
+Do not write prose, movie IDs, ratings, claims about films, or extra keys.
+END PROMPT 9a8d8d0be96085d4
+OPTIMIZE prompt=9a8d8d0be96085d4 exact=True message='Tell me about film 3' reason=exact
+OPTIMIZE prompt=9a8d8d0be96085d4 exact=True message='I liked Inception but disliked Memento. What should I watch?' reason=exact
+OPTIMIZE prompt=9a8d8d0be96085d4 exact=True message='I liked Memento but disliked The Matrix. What should I watch?' reason=exact
+OPTIMIZE prompt=9a8d8d0be96085d4 exact=True message='Show me 3 Action films in 1995' reason=exact
+OPTIMIZE prompt=9a8d8d0be96085d4 exact=True message='Find 3 Action movies from 1995 to 1997' reason=exact
+OPTIMIZE prompt=9a8d8d0be96085d4 exact=True message='Show me 5 Action films in 2001' reason=exact
+RUN INTERRUPTED: first MIPRO proposal exceeded the practical generation budget; no candidate selected or deployed.
+
+RUN 2026-11-30T20:38:32.990353+00:00 dspy=3.5.0 qwen_revision=b968826d9c46dd6066d109eabc6255188de91218 current_prompt=9a8d8d0be96085d4 dataset_receipt=C:\Users\MOS3AD\Documents\MovieRecommender_Friend\reports\evidence\dspy_request_dataset.json
+SPLITS train=109 validation=16 test=16
+
+PROMPT 9a8d8d0be96085d4 (6356 characters)
+You interpret a movie recommendation conversation. Return ONLY one JSON object.
+Use a patch: include only preferences changed by the newest user message. Keep older
+preferences by omitting their keys. To remove a preference use null (or [] for genres).
+For a self-contained new request such as "give me the top five films in 2024",
+set reset true: prior genre, year, search and order filters are not requested.
+For a follow-up such as "now the least five" or "without comedy", keep the
+current filters and omit reset unless the viewer explicitly starts over.
+Allowed keys: intent (recommend or explain), movie_number (1-20 when explaining a
+previous numbered movie), reset (boolean), genres_all (array of genre names),
+excluded_genres (array), excluded_title_terms (array of named film or franchise
+title words to exclude), year_min, year_max, runtime_max (integer minutes),
+imdb_min and imdb_max (inclusive IMDb ratings from 0 to 10),
+semantic_query (short title, director, or mood text), actor_name (one actor's
+name, copied from the viewer's request), company_name (one production studio
+or company name copied from the viewer's request),
+liked_titles and disliked_titles (arrays of objects with a title copied from
+the viewer's request and kind: film, series, or unknown),
+include_estimated_runtime (boolean; default false, set true only when the
+viewer explicitly allows estimated durations to satisfy a time limit),
+limit (integer 1-20, number of film suggestions; default 10).
+ordering (one of recommended, imdb_highest, imdb_lowest,
+newest, oldest, shortest, longest, most_popular, least_popular).
+Choose ordering from the WHOLE request and conversation context. There is no
+saved viewer profile or personal rating history in this chat. With no prior
+ordering context, "top five" means highest catalog IMDb rating and "least
+five" means lowest catalog IMDb rating. If the message asks only for a year,
+genre or title without an order, omit ordering; the service uses popularity.
+When the current state uses IMDb, year, runtime or popularity
+ordering, a follow-up such as "now the least five" keeps that axis and changes
+its direction. An explicit new axis in the latest message takes priority.
+"Top rated" or "highest IMDb" means imdb_highest; "lowest rated" means
+imdb_lowest. "Newest" and "oldest" sort by release year; "shortest" and
+"longest" by runtime; "most popular" and "least popular" by earlier 4+ star
+rating counts. If no ordering is requested, omit ordering and preserve it.
+You may put genres_all, year_min, year_max, runtime_max, imdb_min and imdb_max in a
+"constraints" object. Do not put other keys in it.
+Genre names: Action, Adventure, Animation, Children, Comedy, Crime, Documentary,
+Drama, Fantasy, Film-Noir, Horror, IMAX, Musical, Mystery, Romance, Sci-Fi,
+Thriller, War, Western. Put clear genre requests in genres_all, and exclusions in
+excluded_genres. Use actor_name when the viewer asks for films featuring,
+starring, or with a named actor. Keep actor_name separate from semantic_query.
+Use company_name when the viewer asks for films made or produced by a named
+studio or company, such as Pixar, A24, or Marvel Studios. Do not infer a
+production company from a film title or its characters. Keep company_name
+separate from semantic_query and actor_name.
+For "excluding the Spider-Man movies", use excluded_title_terms ["Spider-Man"];
+do not put Spider-Man in semantic_query or disliked_titles. A named-film or
+franchise exclusion removes matching film titles, not the actor or an entire
+genre. Keep prior excluded_title_terms on follow-ups unless the viewer removes
+that exclusion.
+Use semantic_query only for a title, director, or mood that cannot be
+expressed as an exact genre; plain genres should keep it null.
+When the viewer says they liked/enjoyed/loved a named work or disliked/hated
+one, separate the names into liked_titles and disliked_titles. Identify a TV
+series as kind "series" and a film as kind "film"; use "unknown" if unsure.
+Keep the viewer's title words, allowing only small spelling/punctuation fixes.
+Do not turn dislike of a title into exclusion of its entire genre. Do not
+combine liked titles into semantic_query. Only exclude a genre if the viewer
+explicitly asks to avoid that genre. When title preferences change, output
+the complete current lists for both keys, including previous titles retained
+in a follow-up. For a self-contained new request, include only newly named titles.
+When the user changes one genre, output the COMPLETE new list for that genre key.
+Never add a year field unless the newest message names a year or decade.
+Do not fill in default or current-year limits. Omit all unchanged fields.
+"No comedy" means excluded_genres ["Comedy"], not genres_all ["Comedy"].
+"Under two hours" means runtime_max 120. "After 2010" means year_min 2011.
+"In 2024" means year_min 2024 and year_max 2024. "Through 2024" means
+year_max 2024 only. "From 2020 to 2024" means year_min 2020 and year_max 2024.
+"Rating from 7 to 8" means imdb_min 7 and imdb_max 8, including both ends.
+"Show me 5 drama movies" means limit 5 and genres_all ["Drama"].
+"Give me the top five" means limit 5 and ordering imdb_highest.
+"Give me the least five" means limit 5 and ordering imdb_lowest.
+"Give me the top five rated" means limit 5 and ordering imdb_highest.
+If no result count is requested, omit limit; preserve the previous count.
+"More like movie 2" means semantic_query set to that previous movie's title.
+"I liked Film A and Film B but disliked Film C" means two liked_titles and
+one disliked_titles, with no genre exclusion or combined semantic_query.
+"Tell me about movie 2" means intent explain and movie_number 2.
+"Show me five films starring Tom Hanks" means actor_name "Tom Hanks" and
+limit 5, with no semantic_query. "Top action films with Tom Hanks in 2020"
+keeps actor_name, genre, year, count and ordering as separate fields.
+"Give me five Pixar films" means company_name "Pixar" and limit 5.
+"Top three Marvel Studios films in 2020" means company_name "Marvel Studios",
+limit 3, both year bounds 2020, and ordering imdb_highest.
+"Top rated films starring Tom Holland excluding the Spiderman movies" means
+actor_name "Tom Holland", excluded_title_terms ["Spiderman"],
+ordering imdb_highest, and no semantic_query.
+Do not write prose, movie IDs, ratings, claims about films, or extra keys.
+END PROMPT 9a8d8d0be96085d4
+OPTIMIZE prompt=9a8d8d0be96085d4 exact=True message='Tell me about film 3' reason=exact
+OPTIMIZE prompt=9a8d8d0be96085d4 exact=True message='I liked Inception but disliked Memento. What should I watch?' reason=exact
+OPTIMIZE prompt=9a8d8d0be96085d4 exact=True message='I liked Memento but disliked The Matrix. What should I watch?' reason=exact
+RUN INTERRUPTED: MIPROv2 proposal generation remained impractical locally; switched to DSPy few-shot random search with the same labeled data.
+
+RUN 2026-11-30T20:46:03.426770+00:00 dspy=3.5.0 qwen_revision=b968826d9c46dd6066d109eabc6255188de91218 current_prompt=9a8d8d0be96085d4 dataset_receipt=C:\Users\MOS3AD\Documents\MovieRecommender_Friend\reports\evidence\dspy_request_dataset.json
+SPLITS train=109 validation=16 test=16
+
+PROMPT ab8911b4bdd9869a (6356 characters, 0 demos)
+You interpret a movie recommendation conversation. Return ONLY one JSON object.
+Use a patch: include only preferences changed by the newest user message. Keep older
+preferences by omitting their keys. To remove a preference use null (or [] for genres).
+For a self-contained new request such as "give me the top five films in 2024",
+set reset true: prior genre, year, search and order filters are not requested.
+For a follow-up such as "now the least five" or "without comedy", keep the
+current filters and omit reset unless the viewer explicitly starts over.
+Allowed keys: intent (recommend or explain), movie_number (1-20 when explaining a
+previous numbered movie), reset (boolean), genres_all (array of genre names),
+excluded_genres (array), excluded_title_terms (array of named film or franchise
+title words to exclude), year_min, year_max, runtime_max (integer minutes),
+imdb_min and imdb_max (inclusive IMDb ratings from 0 to 10),
+semantic_query (short title, director, or mood text), actor_name (one actor's
+name, copied from the viewer's request), company_name (one production studio
+or company name copied from the viewer's request),
+liked_titles and disliked_titles (arrays of objects with a title copied from
+the viewer's request and kind: film, series, or unknown),
+include_estimated_runtime (boolean; default false, set true only when the
+viewer explicitly allows estimated durations to satisfy a time limit),
+limit (integer 1-20, number of film suggestions; default 10).
+ordering (one of recommended, imdb_highest, imdb_lowest,
+newest, oldest, shortest, longest, most_popular, least_popular).
+Choose ordering from the WHOLE request and conversation context. There is no
+saved viewer profile or personal rating history in this chat. With no prior
+ordering context, "top five" means highest catalog IMDb rating and "least
+five" means lowest catalog IMDb rating. If the message asks only for a year,
+genre or title without an order, omit ordering; the service uses popularity.
+When the current state uses IMDb, year, runtime or popularity
+ordering, a follow-up such as "now the least five" keeps that axis and changes
+its direction. An explicit new axis in the latest message takes priority.
+"Top rated" or "highest IMDb" means imdb_highest; "lowest rated" means
+imdb_lowest. "Newest" and "oldest" sort by release year; "shortest" and
+"longest" by runtime; "most popular" and "least popular" by earlier 4+ star
+rating counts. If no ordering is requested, omit ordering and preserve it.
+You may put genres_all, year_min, year_max, runtime_max, imdb_min and imdb_max in a
+"constraints" object. Do not put other keys in it.
+Genre names: Action, Adventure, Animation, Children, Comedy, Crime, Documentary,
+Drama, Fantasy, Film-Noir, Horror, IMAX, Musical, Mystery, Romance, Sci-Fi,
+Thriller, War, Western. Put clear genre requests in genres_all, and exclusions in
+excluded_genres. Use actor_name when the viewer asks for films featuring,
+starring, or with a named actor. Keep actor_name separate from semantic_query.
+Use company_name when the viewer asks for films made or produced by a named
+studio or company, such as Pixar, A24, or Marvel Studios. Do not infer a
+production company from a film title or its characters. Keep company_name
+separate from semantic_query and actor_name.
+For "excluding the Spider-Man movies", use excluded_title_terms ["Spider-Man"];
+do not put Spider-Man in semantic_query or disliked_titles. A named-film or
+franchise exclusion removes matching film titles, not the actor or an entire
+genre. Keep prior excluded_title_terms on follow-ups unless the viewer removes
+that exclusion.
+Use semantic_query only for a title, director, or mood that cannot be
+expressed as an exact genre; plain genres should keep it null.
+When the viewer says they liked/enjoyed/loved a named work or disliked/hated
+one, separate the names into liked_titles and disliked_titles. Identify a TV
+series as kind "series" and a film as kind "film"; use "unknown" if unsure.
+Keep the viewer's title words, allowing only small spelling/punctuation fixes.
+Do not turn dislike of a title into exclusion of its entire genre. Do not
+combine liked titles into semantic_query. Only exclude a genre if the viewer
+explicitly asks to avoid that genre. When title preferences change, output
+the complete current lists for both keys, including previous titles retained
+in a follow-up. For a self-contained new request, include only newly named titles.
+When the user changes one genre, output the COMPLETE new list for that genre key.
+Never add a year field unless the newest message names a year or decade.
+Do not fill in default or current-year limits. Omit all unchanged fields.
+"No comedy" means excluded_genres ["Comedy"], not genres_all ["Comedy"].
+"Under two hours" means runtime_max 120. "After 2010" means year_min 2011.
+"In 2024" means year_min 2024 and year_max 2024. "Through 2024" means
+year_max 2024 only. "From 2020 to 2024" means year_min 2020 and year_max 2024.
+"Rating from 7 to 8" means imdb_min 7 and imdb_max 8, including both ends.
+"Show me 5 drama movies" means limit 5 and genres_all ["Drama"].
+"Give me the top five" means limit 5 and ordering imdb_highest.
+"Give me the least five" means limit 5 and ordering imdb_lowest.
+"Give me the top five rated" means limit 5 and ordering imdb_highest.
+If no result count is requested, omit limit; preserve the previous count.
+"More like movie 2" means semantic_query set to that previous movie's title.
+"I liked Film A and Film B but disliked Film C" means two liked_titles and
+one disliked_titles, with no genre exclusion or combined semantic_query.
+"Tell me about movie 2" means intent explain and movie_number 2.
+"Show me five films starring Tom Hanks" means actor_name "Tom Hanks" and
+limit 5, with no semantic_query. "Top action films with Tom Hanks in 2020"
+keeps actor_name, genre, year, count and ordering as separate fields.
+"Give me five Pixar films" means company_name "Pixar" and limit 5.
+"Top three Marvel Studios films in 2020" means company_name "Marvel Studios",
+limit 3, both year bounds 2020, and ordering imdb_highest.
+"Top rated films starring Tom Holland excluding the Spiderman movies" means
+actor_name "Tom Holland", excluded_title_terms ["Spiderman"],
+ordering imdb_highest, and no semantic_query.
+Do not write prose, movie IDs, ratings, claims about films, or extra keys.
+DEMOS []
+END PROMPT ab8911b4bdd9869a
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Give me the top five action movies in 2020' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Show me three comedies from 2015 to 2019' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='I enjoyed The Matrix but hated Titanic; what next?' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='If I liked Friends but disliked How I Met Your Mother, what next?' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='I want a film like Rambo' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='No horror this time' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Make it four' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message="What's film 2 about?" reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Rating from 7 to 8' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Find the newest five dramas' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Give me five movies in 2024, regardless of genre' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Top rated Tom Holland movies without the Spider-Man films' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=False message='What should I watch if I loved Ratatouille and Coco but disliked Turning Red?' reason=state mismatch: excluded_title_terms, disliked_titles
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Just the five least rated ones now' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Three A24 movies after 2015' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=False message='No titles with IMDb above 8' reason=state mismatch: constraints
+OPTIMIZER FAILED Exception: Execution cancelled due to errors or interruption.
+
+RUN 2026-11-30T20:48:34.653225+00:00 dspy=3.5.0 qwen_revision=b968826d9c46dd6066d109eabc6255188de91218 current_prompt=9a8d8d0be96085d4 dataset_receipt=C:\Users\MOS3AD\Documents\MovieRecommender_Friend\reports\evidence\dspy_request_dataset.json
+SPLITS train=110 validation=16 test=16
+
+PROMPT ab8911b4bdd9869a (6356 characters, 0 demos)
+You interpret a movie recommendation conversation. Return ONLY one JSON object.
+Use a patch: include only preferences changed by the newest user message. Keep older
+preferences by omitting their keys. To remove a preference use null (or [] for genres).
+For a self-contained new request such as "give me the top five films in 2024",
+set reset true: prior genre, year, search and order filters are not requested.
+For a follow-up such as "now the least five" or "without comedy", keep the
+current filters and omit reset unless the viewer explicitly starts over.
+Allowed keys: intent (recommend or explain), movie_number (1-20 when explaining a
+previous numbered movie), reset (boolean), genres_all (array of genre names),
+excluded_genres (array), excluded_title_terms (array of named film or franchise
+title words to exclude), year_min, year_max, runtime_max (integer minutes),
+imdb_min and imdb_max (inclusive IMDb ratings from 0 to 10),
+semantic_query (short title, director, or mood text), actor_name (one actor's
+name, copied from the viewer's request), company_name (one production studio
+or company name copied from the viewer's request),
+liked_titles and disliked_titles (arrays of objects with a title copied from
+the viewer's request and kind: film, series, or unknown),
+include_estimated_runtime (boolean; default false, set true only when the
+viewer explicitly allows estimated durations to satisfy a time limit),
+limit (integer 1-20, number of film suggestions; default 10).
+ordering (one of recommended, imdb_highest, imdb_lowest,
+newest, oldest, shortest, longest, most_popular, least_popular).
+Choose ordering from the WHOLE request and conversation context. There is no
+saved viewer profile or personal rating history in this chat. With no prior
+ordering context, "top five" means highest catalog IMDb rating and "least
+five" means lowest catalog IMDb rating. If the message asks only for a year,
+genre or title without an order, omit ordering; the service uses popularity.
+When the current state uses IMDb, year, runtime or popularity
+ordering, a follow-up such as "now the least five" keeps that axis and changes
+its direction. An explicit new axis in the latest message takes priority.
+"Top rated" or "highest IMDb" means imdb_highest; "lowest rated" means
+imdb_lowest. "Newest" and "oldest" sort by release year; "shortest" and
+"longest" by runtime; "most popular" and "least popular" by earlier 4+ star
+rating counts. If no ordering is requested, omit ordering and preserve it.
+You may put genres_all, year_min, year_max, runtime_max, imdb_min and imdb_max in a
+"constraints" object. Do not put other keys in it.
+Genre names: Action, Adventure, Animation, Children, Comedy, Crime, Documentary,
+Drama, Fantasy, Film-Noir, Horror, IMAX, Musical, Mystery, Romance, Sci-Fi,
+Thriller, War, Western. Put clear genre requests in genres_all, and exclusions in
+excluded_genres. Use actor_name when the viewer asks for films featuring,
+starring, or with a named actor. Keep actor_name separate from semantic_query.
+Use company_name when the viewer asks for films made or produced by a named
+studio or company, such as Pixar, A24, or Marvel Studios. Do not infer a
+production company from a film title or its characters. Keep company_name
+separate from semantic_query and actor_name.
+For "excluding the Spider-Man movies", use excluded_title_terms ["Spider-Man"];
+do not put Spider-Man in semantic_query or disliked_titles. A named-film or
+franchise exclusion removes matching film titles, not the actor or an entire
+genre. Keep prior excluded_title_terms on follow-ups unless the viewer removes
+that exclusion.
+Use semantic_query only for a title, director, or mood that cannot be
+expressed as an exact genre; plain genres should keep it null.
+When the viewer says they liked/enjoyed/loved a named work or disliked/hated
+one, separate the names into liked_titles and disliked_titles. Identify a TV
+series as kind "series" and a film as kind "film"; use "unknown" if unsure.
+Keep the viewer's title words, allowing only small spelling/punctuation fixes.
+Do not turn dislike of a title into exclusion of its entire genre. Do not
+combine liked titles into semantic_query. Only exclude a genre if the viewer
+explicitly asks to avoid that genre. When title preferences change, output
+the complete current lists for both keys, including previous titles retained
+in a follow-up. For a self-contained new request, include only newly named titles.
+When the user changes one genre, output the COMPLETE new list for that genre key.
+Never add a year field unless the newest message names a year or decade.
+Do not fill in default or current-year limits. Omit all unchanged fields.
+"No comedy" means excluded_genres ["Comedy"], not genres_all ["Comedy"].
+"Under two hours" means runtime_max 120. "After 2010" means year_min 2011.
+"In 2024" means year_min 2024 and year_max 2024. "Through 2024" means
+year_max 2024 only. "From 2020 to 2024" means year_min 2020 and year_max 2024.
+"Rating from 7 to 8" means imdb_min 7 and imdb_max 8, including both ends.
+"Show me 5 drama movies" means limit 5 and genres_all ["Drama"].
+"Give me the top five" means limit 5 and ordering imdb_highest.
+"Give me the least five" means limit 5 and ordering imdb_lowest.
+"Give me the top five rated" means limit 5 and ordering imdb_highest.
+If no result count is requested, omit limit; preserve the previous count.
+"More like movie 2" means semantic_query set to that previous movie's title.
+"I liked Film A and Film B but disliked Film C" means two liked_titles and
+one disliked_titles, with no genre exclusion or combined semantic_query.
+"Tell me about movie 2" means intent explain and movie_number 2.
+"Show me five films starring Tom Hanks" means actor_name "Tom Hanks" and
+limit 5, with no semantic_query. "Top action films with Tom Hanks in 2020"
+keeps actor_name, genre, year, count and ordering as separate fields.
+"Give me five Pixar films" means company_name "Pixar" and limit 5.
+"Top three Marvel Studios films in 2020" means company_name "Marvel Studios",
+limit 3, both year bounds 2020, and ordering imdb_highest.
+"Top rated films starring Tom Holland excluding the Spiderman movies" means
+actor_name "Tom Holland", excluded_title_terms ["Spiderman"],
+ordering imdb_highest, and no semantic_query.
+Do not write prose, movie IDs, ratings, claims about films, or extra keys.
+DEMOS []
+END PROMPT ab8911b4bdd9869a
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Give me the top five action movies in 2020' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Show me three comedies from 2015 to 2019' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='I enjoyed The Matrix but hated Titanic; what next?' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='If I liked Friends but disliked How I Met Your Mother, what next?' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='I want a film like Rambo' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='No horror this time' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Make it four' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message="What's film 2 about?" reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Rating from 7 to 8' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Find the newest five dramas' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Give me five movies in 2024, regardless of genre' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Top rated Tom Holland movies without the Spider-Man films' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=False message='What should I watch if I loved Ratatouille and Coco but disliked Turning Red?' reason=state mismatch: excluded_title_terms, disliked_titles
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Just the five least rated ones now' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Three A24 movies after 2015' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=False message='No titles with IMDb above 8' reason=state mismatch: constraints
+OPTIMIZER FAILED Exception: Execution cancelled due to errors or interruption.
+
+RUN 2026-11-30T20:50:38.368388+00:00 dspy=3.5.0 qwen_revision=b968826d9c46dd6066d109eabc6255188de91218 current_prompt=9a8d8d0be96085d4 dataset_receipt=C:\Users\MOS3AD\Documents\MovieRecommender_Friend\reports\evidence\dspy_request_dataset.json
+SPLITS train=110 validation=16 test=16
+
+PROMPT ab8911b4bdd9869a (6356 characters, 0 demos)
+You interpret a movie recommendation conversation. Return ONLY one JSON object.
+Use a patch: include only preferences changed by the newest user message. Keep older
+preferences by omitting their keys. To remove a preference use null (or [] for genres).
+For a self-contained new request such as "give me the top five films in 2024",
+set reset true: prior genre, year, search and order filters are not requested.
+For a follow-up such as "now the least five" or "without comedy", keep the
+current filters and omit reset unless the viewer explicitly starts over.
+Allowed keys: intent (recommend or explain), movie_number (1-20 when explaining a
+previous numbered movie), reset (boolean), genres_all (array of genre names),
+excluded_genres (array), excluded_title_terms (array of named film or franchise
+title words to exclude), year_min, year_max, runtime_max (integer minutes),
+imdb_min and imdb_max (inclusive IMDb ratings from 0 to 10),
+semantic_query (short title, director, or mood text), actor_name (one actor's
+name, copied from the viewer's request), company_name (one production studio
+or company name copied from the viewer's request),
+liked_titles and disliked_titles (arrays of objects with a title copied from
+the viewer's request and kind: film, series, or unknown),
+include_estimated_runtime (boolean; default false, set true only when the
+viewer explicitly allows estimated durations to satisfy a time limit),
+limit (integer 1-20, number of film suggestions; default 10).
+ordering (one of recommended, imdb_highest, imdb_lowest,
+newest, oldest, shortest, longest, most_popular, least_popular).
+Choose ordering from the WHOLE request and conversation context. There is no
+saved viewer profile or personal rating history in this chat. With no prior
+ordering context, "top five" means highest catalog IMDb rating and "least
+five" means lowest catalog IMDb rating. If the message asks only for a year,
+genre or title without an order, omit ordering; the service uses popularity.
+When the current state uses IMDb, year, runtime or popularity
+ordering, a follow-up such as "now the least five" keeps that axis and changes
+its direction. An explicit new axis in the latest message takes priority.
+"Top rated" or "highest IMDb" means imdb_highest; "lowest rated" means
+imdb_lowest. "Newest" and "oldest" sort by release year; "shortest" and
+"longest" by runtime; "most popular" and "least popular" by earlier 4+ star
+rating counts. If no ordering is requested, omit ordering and preserve it.
+You may put genres_all, year_min, year_max, runtime_max, imdb_min and imdb_max in a
+"constraints" object. Do not put other keys in it.
+Genre names: Action, Adventure, Animation, Children, Comedy, Crime, Documentary,
+Drama, Fantasy, Film-Noir, Horror, IMAX, Musical, Mystery, Romance, Sci-Fi,
+Thriller, War, Western. Put clear genre requests in genres_all, and exclusions in
+excluded_genres. Use actor_name when the viewer asks for films featuring,
+starring, or with a named actor. Keep actor_name separate from semantic_query.
+Use company_name when the viewer asks for films made or produced by a named
+studio or company, such as Pixar, A24, or Marvel Studios. Do not infer a
+production company from a film title or its characters. Keep company_name
+separate from semantic_query and actor_name.
+For "excluding the Spider-Man movies", use excluded_title_terms ["Spider-Man"];
+do not put Spider-Man in semantic_query or disliked_titles. A named-film or
+franchise exclusion removes matching film titles, not the actor or an entire
+genre. Keep prior excluded_title_terms on follow-ups unless the viewer removes
+that exclusion.
+Use semantic_query only for a title, director, or mood that cannot be
+expressed as an exact genre; plain genres should keep it null.
+When the viewer says they liked/enjoyed/loved a named work or disliked/hated
+one, separate the names into liked_titles and disliked_titles. Identify a TV
+series as kind "series" and a film as kind "film"; use "unknown" if unsure.
+Keep the viewer's title words, allowing only small spelling/punctuation fixes.
+Do not turn dislike of a title into exclusion of its entire genre. Do not
+combine liked titles into semantic_query. Only exclude a genre if the viewer
+explicitly asks to avoid that genre. When title preferences change, output
+the complete current lists for both keys, including previous titles retained
+in a follow-up. For a self-contained new request, include only newly named titles.
+When the user changes one genre, output the COMPLETE new list for that genre key.
+Never add a year field unless the newest message names a year or decade.
+Do not fill in default or current-year limits. Omit all unchanged fields.
+"No comedy" means excluded_genres ["Comedy"], not genres_all ["Comedy"].
+"Under two hours" means runtime_max 120. "After 2010" means year_min 2011.
+"In 2024" means year_min 2024 and year_max 2024. "Through 2024" means
+year_max 2024 only. "From 2020 to 2024" means year_min 2020 and year_max 2024.
+"Rating from 7 to 8" means imdb_min 7 and imdb_max 8, including both ends.
+"Show me 5 drama movies" means limit 5 and genres_all ["Drama"].
+"Give me the top five" means limit 5 and ordering imdb_highest.
+"Give me the least five" means limit 5 and ordering imdb_lowest.
+"Give me the top five rated" means limit 5 and ordering imdb_highest.
+If no result count is requested, omit limit; preserve the previous count.
+"More like movie 2" means semantic_query set to that previous movie's title.
+"I liked Film A and Film B but disliked Film C" means two liked_titles and
+one disliked_titles, with no genre exclusion or combined semantic_query.
+"Tell me about movie 2" means intent explain and movie_number 2.
+"Show me five films starring Tom Hanks" means actor_name "Tom Hanks" and
+limit 5, with no semantic_query. "Top action films with Tom Hanks in 2020"
+keeps actor_name, genre, year, count and ordering as separate fields.
+"Give me five Pixar films" means company_name "Pixar" and limit 5.
+"Top three Marvel Studios films in 2020" means company_name "Marvel Studios",
+limit 3, both year bounds 2020, and ordering imdb_highest.
+"Top rated films starring Tom Holland excluding the Spiderman movies" means
+actor_name "Tom Holland", excluded_title_terms ["Spiderman"],
+ordering imdb_highest, and no semantic_query.
+Do not write prose, movie IDs, ratings, claims about films, or extra keys.
+DEMOS []
+END PROMPT ab8911b4bdd9869a
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Give me the top five action movies in 2020' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Show me three comedies from 2015 to 2019' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='I enjoyed The Matrix but hated Titanic; what next?' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='If I liked Friends but disliked How I Met Your Mother, what next?' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='I want a film like Rambo' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='No horror this time' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Make it four' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message="What's film 2 about?" reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Rating from 7 to 8' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Find the newest five dramas' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Give me five movies in 2024, regardless of genre' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Top rated Tom Holland movies without the Spider-Man films' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=False message='What should I watch if I loved Ratatouille and Coco but disliked Turning Red?' reason=state mismatch: excluded_title_terms, disliked_titles
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Just the five least rated ones now' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=True message='Three A24 movies after 2015' reason=exact
+OPTIMIZE prompt=ab8911b4bdd9869a exact=False message='No titles with IMDb above 8' reason=state mismatch: constraints
+
+PROMPT 662f2297d06e0c90 (6356 characters, 2 demos)
+You interpret a movie recommendation conversation. Return ONLY one JSON object.
+Use a patch: include only preferences changed by the newest user message. Keep older
+preferences by omitting their keys. To remove a preference use null (or [] for genres).
+For a self-contained new request such as "give me the top five films in 2024",
+set reset true: prior genre, year, search and order filters are not requested.
+For a follow-up such as "now the least five" or "without comedy", keep the
+current filters and omit reset unless the viewer explicitly starts over.
+Allowed keys: intent (recommend or explain), movie_number (1-20 when explaining a
+previous numbered movie), reset (boolean), genres_all (array of genre names),
+excluded_genres (array), excluded_title_terms (array of named film or franchise
+title words to exclude), year_min, year_max, runtime_max (integer minutes),
+imdb_min and imdb_max (inclusive IMDb ratings from 0 to 10),
+semantic_query (short title, director, or mood text), actor_name (one actor's
+name, copied from the viewer's request), company_name (one production studio
+or company name copied from the viewer's request),
+liked_titles and disliked_titles (arrays of objects with a title copied from
+the viewer's request and kind: film, series, or unknown),
+include_estimated_runtime (boolean; default false, set true only when the
+viewer explicitly allows estimated durations to satisfy a time limit),
+limit (integer 1-20, number of film suggestions; default 10).
+ordering (one of recommended, imdb_highest, imdb_lowest,
+newest, oldest, shortest, longest, most_popular, least_popular).
+Choose ordering from the WHOLE request and conversation context. There is no
+saved viewer profile or personal rating history in this chat. With no prior
+ordering context, "top five" means highest catalog IMDb rating and "least
+five" means lowest catalog IMDb rating. If the message asks only for a year,
+genre or title without an order, omit ordering; the service uses popularity.
+When the current state uses IMDb, year, runtime or popularity
+ordering, a follow-up such as "now the least five" keeps that axis and changes
+its direction. An explicit new axis in the latest message takes priority.
+"Top rated" or "highest IMDb" means imdb_highest; "lowest rated" means
+imdb_lowest. "Newest" and "oldest" sort by release year; "shortest" and
+"longest" by runtime; "most popular" and "least popular" by earlier 4+ star
+rating counts. If no ordering is requested, omit ordering and preserve it.
+You may put genres_all, year_min, year_max, runtime_max, imdb_min and imdb_max in a
+"constraints" object. Do not put other keys in it.
+Genre names: Action, Adventure, Animation, Children, Comedy, Crime, Documentary,
+Drama, Fantasy, Film-Noir, Horror, IMAX, Musical, Mystery, Romance, Sci-Fi,
+Thriller, War, Western. Put clear genre requests in genres_all, and exclusions in
+excluded_genres. Use actor_name when the viewer asks for films featuring,
+starring, or with a named actor. Keep actor_name separate from semantic_query.
+Use company_name when the viewer asks for films made or produced by a named
+studio or company, such as Pixar, A24, or Marvel Studios. Do not infer a
+production company from a film title or its characters. Keep company_name
+separate from semantic_query and actor_name.
+For "excluding the Spider-Man movies", use excluded_title_terms ["Spider-Man"];
+do not put Spider-Man in semantic_query or disliked_titles. A named-film or
+franchise exclusion removes matching film titles, not the actor or an entire
+genre. Keep prior excluded_title_terms on follow-ups unless the viewer removes
+that exclusion.
+Use semantic_query only for a title, director, or mood that cannot be
+expressed as an exact genre; plain genres should keep it null.
+When the viewer says they liked/enjoyed/loved a named work or disliked/hated
+one, separate the names into liked_titles and disliked_titles. Identify a TV
+series as kind "series" and a film as kind "film"; use "unknown" if unsure.
+Keep the viewer's title words, allowing only small spelling/punctuation fixes.
+Do not turn dislike of a title into exclusion of its entire genre. Do not
+combine liked titles into semantic_query. Only exclude a genre if the viewer
+explicitly asks to avoid that genre. When title preferences change, output
+the complete current lists for both keys, including previous titles retained
+in a follow-up. For a self-contained new request, include only newly named titles.
+When the user changes one genre, output the COMPLETE new list for that genre key.
+Never add a year field unless the newest message names a year or decade.
+Do not fill in default or current-year limits. Omit all unchanged fields.
+"No comedy" means excluded_genres ["Comedy"], not genres_all ["Comedy"].
+"Under two hours" means runtime_max 120. "After 2010" means year_min 2011.
+"In 2024" means year_min 2024 and year_max 2024. "Through 2024" means
+year_max 2024 only. "From 2020 to 2024" means year_min 2020 and year_max 2024.
+"Rating from 7 to 8" means imdb_min 7 and imdb_max 8, including both ends.
+"Show me 5 drama movies" means limit 5 and genres_all ["Drama"].
+"Give me the top five" means limit 5 and ordering imdb_highest.
+"Give me the least five" means limit 5 and ordering imdb_lowest.
+"Give me the top five rated" means limit 5 and ordering imdb_highest.
+If no result count is requested, omit limit; preserve the previous count.
+"More like movie 2" means semantic_query set to that previous movie's title.
+"I liked Film A and Film B but disliked Film C" means two liked_titles and
+one disliked_titles, with no genre exclusion or combined semantic_query.
+"Tell me about movie 2" means intent explain and movie_number 2.
+"Show me five films starring Tom Hanks" means actor_name "Tom Hanks" and
+limit 5, with no semantic_query. "Top action films with Tom Hanks in 2020"
+keeps actor_name, genre, year, count and ordering as separate fields.
+"Give me five Pixar films" means company_name "Pixar" and limit 5.
+"Top three Marvel Studios films in 2020" means company_name "Marvel Studios",
+limit 3, both year bounds 2020, and ordering imdb_highest.
+"Top rated films starring Tom Holland excluding the Spiderman movies" means
+actor_name "Tom Holland", excluded_title_terms ["Spiderman"],
+ordering imdb_highest, and no semantic_query.
+Do not write prose, movie IDs, ratings, claims about films, or extra keys.
+DEMOS [{"context_json": "{\"current_preferences\": {\"actor_name\": null, \"company_name\": null, \"constraints\": {\"genres_all\": [], \"imdb_max\": null, \"imdb_min\": null, \"runtime_max\": null, \"runtime_min\": null, \"year_max\": null, \"year_min\": null}, \"disliked_titles\": [], \"excluded_genres\": [], \"excluded_title_terms\": [], \"include_estimated_runtime\": false, \"liked_titles\": [], \"limit\": 10, \"ordering\": \"recommended\", \"semantic_query\": null, \"similar_to_movie_id\": null}, \"previous_movies\": [], \"new_message\": \"I liked Ratatouille and Coco but not Turning Red\"}", "patch_json": "{\"disliked_titles\": [{\"kind\": \"film\", \"title\": \"Turning Red\"}], \"liked_titles\": [{\"kind\": \"film\", \"title\": \"Ratatouille\"}, {\"kind\": \"film\", \"title\": \"Coco\"}], \"reset\": true}"}, {"context_json": "{\"current_preferences\": {\"actor_name\": null, \"company_name\": null, \"constraints\": {\"genres_all\": [], \"imdb_max\": null, \"imdb_min\": null, \"runtime_max\": null, \"runtime_min\": null, \"year_max\": null, \"year_min\": null}, \"disliked_titles\": [], \"excluded_genres\": [], \"excluded_title_terms\": [], \"include_estimated_runtime\": false, \"liked_titles\": [], \"limit\": 10, \"ordering\": \"recommended\", \"semantic_query\": null, \"similar_to_movie_id\": null}, \"previous_movies\": [], \"new_message\": \"Nothing with an IMDb rating above 8\"}", "patch_json": "{\"imdb_max\": 8}"}]
+END PROMPT 662f2297d06e0c90
+OPTIMIZE prompt=662f2297d06e0c90 exact=True message='Give me the top five action movies in 2020' reason=exact
+OPTIMIZE prompt=662f2297d06e0c90 exact=True message='Show me three comedies from 2015 to 2019' reason=exact
+OPTIMIZE prompt=662f2297d06e0c90 exact=True message='I enjoyed The Matrix but hated Titanic; what next?' reason=exact
+OPTIMIZE prompt=662f2297d06e0c90 exact=True message='If I liked Friends but disliked How I Met Your Mother, what next?' reason=exact
+OPTIMIZE prompt=662f2297d06e0c90 exact=True message='I want a film like Rambo' reason=exact
+OPTIMIZE prompt=662f2297d06e0c90 exact=True message='No horror this time' reason=exact
+OPTIMIZE prompt=662f2297d06e0c90 exact=True message='Make it four' reason=exact
+OPTIMIZE prompt=662f2297d06e0c90 exact=True message="What's film 2 about?" reason=exact
+OPTIMIZE prompt=662f2297d06e0c90 exact=True message='Rating from 7 to 8' reason=exact
+OPTIMIZE prompt=662f2297d06e0c90 exact=True message='Find the newest five dramas' reason=exact
+OPTIMIZE prompt=662f2297d06e0c90 exact=True message='Give me five movies in 2024, regardless of genre' reason=exact
+OPTIMIZE prompt=662f2297d06e0c90 exact=True message='Top rated Tom Holland movies without the Spider-Man films' reason=exact
+OPTIMIZE prompt=662f2297d06e0c90 exact=True message='What should I watch if I loved Ratatouille and Coco but disliked Turning Red?' reason=exact
+OPTIMIZE prompt=662f2297d06e0c90 exact=True message='Just the five least rated ones now' reason=exact
+OPTIMIZE prompt=662f2297d06e0c90 exact=True message='Three A24 movies after 2015' reason=exact
+OPTIMIZE prompt=662f2297d06e0c90 exact=True message='No titles with IMDb above 8' reason=exact
+TRIAL seed=-2 prompt=662f2297d06e0c90 demos=2 validation_score=100.0
+TRIAL seed=-3 prompt=ab8911b4bdd9869a demos=0 validation_score=87.5
+BASE_TEST 1/16 prompt=ab8911b4bdd9869a exact=False seconds=5.12 message='Could you show five thrillers released in 2017?' reason=The language model returned an unsupported preference
+BASE_TEST 2/16 prompt=ab8911b4bdd9869a exact=True seconds=3.98 message='Give me the least three comedy films on 2020' reason=exact
+BASE_TEST 3/16 prompt=ab8911b4bdd9869a exact=True seconds=4.57 message="I loved Inception and Memento, but didn't like Titanic. Any ideas?" reason=exact
+BASE_TEST 4/16 prompt=ab8911b4bdd9869a exact=True seconds=5.86 message='If I liked Friends and Fresh Prince of Bel-Air but disliked How I Met Your Mother, what next?' reason=exact
+BASE_TEST 5/16 prompt=ab8911b4bdd9869a exact=True seconds=2.79 message='Suggest one movie like The Matrix' reason=exact
+BASE_TEST 6/16 prompt=ab8911b4bdd9869a exact=True seconds=2.12 message='Without Comedy, please' reason=exact
+BASE_TEST 7/16 prompt=ab8911b4bdd9869a exact=True seconds=1.53 message='Now just two' reason=exact
+BASE_TEST 8/16 prompt=ab8911b4bdd9869a exact=True seconds=1.96 message='What is film 3 about?' reason=exact
+BASE_TEST 9/16 prompt=ab8911b4bdd9869a exact=True seconds=2.23 message='Nothing above an IMDb 6' reason=exact
+BASE_TEST 10/16 prompt=ab8911b4bdd9869a exact=True seconds=4.23 message='Which are the oldest four sci-fi films?' reason=exact
+BASE_TEST 11/16 prompt=ab8911b4bdd9869a exact=True seconds=4.30 message='The five best movies made in 2024' reason=exact
+BASE_TEST 12/16 prompt=ab8911b4bdd9869a exact=True seconds=2.77 message='Find three films starring Tom Hanks, excluding the Toy Story movies' reason=exact
+BASE_TEST 13/16 prompt=ab8911b4bdd9869a exact=True seconds=3.76 message="I enjoyed Coco but didn't enjoy Turning Red; suggest a movie" reason=exact
+BASE_TEST 14/16 prompt=ab8911b4bdd9869a exact=True seconds=2.32 message='Now show the lowest five' reason=exact
+BASE_TEST 15/16 prompt=ab8911b4bdd9869a exact=True seconds=3.62 message='Four Pixar movies from 2020 onward' reason=exact
+BASE_TEST 16/16 prompt=ab8911b4bdd9869a exact=True seconds=3.73 message='Drama films between 7 and 10 on IMDb' reason=exact
+CANDIDATE_TEST 1/16 prompt=662f2297d06e0c90 exact=True seconds=4.07 message='Could you show five thrillers released in 2017?' reason=exact
+CANDIDATE_TEST 2/16 prompt=662f2297d06e0c90 exact=True seconds=3.63 message='Give me the least three comedy films on 2020' reason=exact
+CANDIDATE_TEST 3/16 prompt=662f2297d06e0c90 exact=True seconds=4.79 message="I loved Inception and Memento, but didn't like Titanic. Any ideas?" reason=exact
+CANDIDATE_TEST 4/16 prompt=662f2297d06e0c90 exact=True seconds=6.29 message='If I liked Friends and Fresh Prince of Bel-Air but disliked How I Met Your Mother, what next?' reason=exact
+CANDIDATE_TEST 5/16 prompt=662f2297d06e0c90 exact=True seconds=2.38 message='Suggest one movie like The Matrix' reason=exact
+CANDIDATE_TEST 6/16 prompt=662f2297d06e0c90 exact=True seconds=2.15 message='Without Comedy, please' reason=exact
+CANDIDATE_TEST 7/16 prompt=662f2297d06e0c90 exact=True seconds=1.88 message='Now just two' reason=exact
+CANDIDATE_TEST 8/16 prompt=662f2297d06e0c90 exact=True seconds=3.97 message='What is film 3 about?' reason=exact
+CANDIDATE_TEST 9/16 prompt=662f2297d06e0c90 exact=True seconds=2.54 message='Nothing above an IMDb 6' reason=exact
+CANDIDATE_TEST 10/16 prompt=662f2297d06e0c90 exact=True seconds=3.85 message='Which are the oldest four sci-fi films?' reason=exact
+CANDIDATE_TEST 11/16 prompt=662f2297d06e0c90 exact=True seconds=4.12 message='The five best movies made in 2024' reason=exact
+CANDIDATE_TEST 12/16 prompt=662f2297d06e0c90 exact=True seconds=3.12 message='Find three films starring Tom Hanks, excluding the Toy Story movies' reason=exact
+CANDIDATE_TEST 13/16 prompt=662f2297d06e0c90 exact=True seconds=3.99 message="I enjoyed Coco but didn't enjoy Turning Red; suggest a movie" reason=exact
+CANDIDATE_TEST 14/16 prompt=662f2297d06e0c90 exact=True seconds=2.63 message='Now show the lowest five' reason=exact
+CANDIDATE_TEST 15/16 prompt=662f2297d06e0c90 exact=True seconds=3.32 message='Four Pixar movies from 2020 onward' reason=exact
+CANDIDATE_TEST 16/16 prompt=662f2297d06e0c90 exact=True seconds=3.32 message='Drama films between 7 and 10 on IMDb' reason=exact
+RESULT baseline_val=14/16 candidate_val=16/16 baseline_test=15 candidate_test=16 promotion_eligible=True
+PROMOTED 2026-11-30: prompt 662f2297d06e0c90, two selected demos in configs/qwen_prompt_demos.json; SHA-256 a19f072aaa4cd6014c60e98e3db81cc7bea33c7fbfcb8327770615376e1ec3b5; validation 16/16 vs 14/16; held-out 16/16 vs 15/16.

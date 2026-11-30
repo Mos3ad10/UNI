@@ -1,5 +1,10 @@
 # Step 2: local conversation evidence
 
+Later DSPy request-prompt selection and its plain-text trial history are
+recorded in [DSPy prompt evidence](dspy_prompt_evidence.md) and
+[prompt trials](dspy_prompt_trials.txt). The original results below remain
+historical.
+
 Date: 21 November 2026 (Africa/Cairo). Scope: conversation screen only;
 the grid-selected LightGBM ranker and cascade were retained without retraining.
 
