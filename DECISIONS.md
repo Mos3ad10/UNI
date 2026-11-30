@@ -1,5 +1,27 @@
 # Decisions for the active cascade project
 
+## ADR-049: GitHub source, complete bundle, and standalone final dataset
+
+- **Authorization:** 29–30 November 2026. The viewer requested the clean
+  project on `Mos3ad10/UNI`, then asked for detailed new-PC instructions and
+  the final dataset on GitHub. The viewer stated that they have written
+  permission to republish the IMDb-derived catalog; that document was not
+  supplied for independent review.
+- **Selection:** Keep the Git tree source-only. Publish the runnable app as a
+  14-asset GitHub Release, with the processed data and selected ranker in a
+  core archive and the pinned Qwen weights in verified parts. Publish the
+  eight selected processed data files separately as a dataset TAR and
+  checksum. Add an agent-facing setup guide and a resumable downloader that
+  verifies the Release assets before restoring the app. Keep the private TMDb
+  token and original raw source downloads out of GitHub.
+- **Evidence and limit:** GitHub reported matching SHA-256 digests for all
+  complete-bundle assets and the standalone dataset TAR. The four serving
+  Parquet files match their pinned manifest. The downloader passed a local
+  small-file integration simulation and a live asset listing. The restored
+  16.6 GB bundle has not been tested on a second PC or GPU. See
+  `reports/github_transfer_evidence.md`.
+
+
 ## ADR-048: Clean portable copies without legacy artifacts
 
 - **Authorization:** 29 November 2026. The viewer asked for clean copies for

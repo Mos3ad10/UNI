@@ -25,7 +25,7 @@ works until the local test screen opens and answers a request.
 
 ## 1. Check the new PC before downloading
 
-Use Windows PowerShell in VS Code or a Miniconda Prompt. Confirm that the PC
+Use Windows PowerShell in VS Code or an Anaconda PowerShell Prompt. Confirm that the PC
 has a supported NVIDIA CUDA GPU, a working driver, and at least **35 GB free**
 for the Release download and restored project, plus space for the Python
 environment. The original working PC used an RTX 4070 and Python 3.10.19;
@@ -40,8 +40,8 @@ Get-PSDrive -Name C
 
 Install [Git for Windows](https://git-scm.com/download/win) and
 [Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/install)
-if they are missing. If `conda` is unavailable only inside VS Code, open a
-Miniconda Prompt. If the GPU or driver cannot run CUDA, stop and report that
+if they are missing. If `conda` is unavailable only inside VS Code, open an
+Anaconda PowerShell Prompt. If the GPU or driver cannot run CUDA, stop and report that
 blocker. Do not replace Qwen with Ollama or a cloud model.
 
 ## 2. Clone the source code

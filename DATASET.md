@@ -7,7 +7,9 @@ and is also inside the
 The large Parquet files are not in the Git Code tab. A source-code clone by
 itself does not contain the dataset.
 
-The standalone archive is `MovieRecommender_Final_Dataset.tar`. Its top-level
+The standalone archive is `MovieRecommender_Final_Dataset.tar` (228,147,200
+bytes; SHA-256:
+`739f03b25057ee4fafdf48cf3345677ac3442d1c3580003055830ea6dc51d487`). Its top-level
 path is `data/processed/course_cascade/`, containing `current.json` and the
 selected version directory. The selected directory contains:
 

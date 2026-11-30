@@ -1,5 +1,18 @@
 # Current status
 
+**GitHub transfer (30 November 2026):** Source code and the new-PC setup guide
+are in `Mos3ad10/UNI`. The public complete-bundle Release has 14 verified
+assets: the core archive with the final processed serving data and selected
+ranker, 12 Qwen model parts, and a SHA-256 manifest. A separate final-dataset
+Release has the eight selected processed data files in a 228,147,200-byte TAR
+plus a checksum file. GitHub's archive digest matches the local SHA-256, and
+the four required serving Parquet files match `serving_manifest.json`. The
+original raw source downloads and owner's private TMDb token were not
+uploaded. The new download-and-restore script passed a small end-to-end
+simulation; it has not been exercised on another PC with the full 16.6 GB
+bundle. See [GitHub transfer evidence](reports/github_transfer_evidence.md).
+
+
 **Clean copy (29 November 2026):** This is the shareable local app at
 `C:\Users\MOS3AD\Documents\MovieRecommender_Friend`. It contains the pinned
 Qwen model, selected cascade bundle, selected ranker, active code, tests, and
