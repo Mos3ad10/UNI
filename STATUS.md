@@ -1,5 +1,16 @@
 # Current status
 
+**CPU-capable transfer update (30 November 2026):** The new-PC installer now
+selects pinned CPU PyTorch when no working NVIDIA driver is detected, and the
+local Qwen loader uses the same verified 4-bit Qwen3-8B weights on CPU when
+CUDA is unavailable. A small Qwen3 model loaded with the pinned libraries and
+generated on CPU; the targeted setup/CPU checks passed (4 tests), and the
+full suite passed 54 tests. The full
+8B model has not been loaded on CPU because this PC had insufficient free RAM
+for a safe trial. The friend's hardware and performance remain unverified.
+See [CPU transfer evidence](reports/cpu_transfer_evidence.md).
+
+
 **New-PC setup update (30 November 2026):** The new guide now uses a Conda
 environment named `UNI` on the receiving PC. It installs the pinned Python
 and project libraries, obtains the final processed dataset plus the selected
@@ -47,8 +58,8 @@ titles now use temporary positive/negative signals and the all-ratings ranker.
 Other text keeps content ranking. The local
 Qwen3-8B snapshot interprets chat messages only and is verified by SHA-256
 before lazy loading. No Qwen reranking is active. The original project's
-historical suite reported 60 passed. The clean portable copy now has **53
-passed, 1 existing dependency warning** after three new setup checks; Ruff
+historical suite reported 60 passed. The clean portable copy now has **54
+passed, 1 existing dependency warning** after setup and CPU checks; Ruff
 lint and formatting pass.
 
 **Tom Holland / Spider-Man correction:** LOCAL QWEN SMOKE PASSED.

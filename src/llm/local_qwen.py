@@ -138,21 +138,21 @@ class LocalQwen:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
-        if not torch.cuda.is_available():
-            raise RuntimeError("The local Qwen3-8B conversation model needs the existing CUDA GPU")
+        use_cuda = torch.cuda.is_available()
         tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR, local_files_only=True)
         quantization = BitsAndBytesConfig(
             load_in_4bit=True,
             bnb_4bit_quant_type="nf4",
             bnb_4bit_use_double_quant=True,
-            bnb_4bit_compute_dtype=torch.bfloat16,
+            bnb_4bit_compute_dtype=torch.bfloat16 if use_cuda else torch.float32,
         )
         model = AutoModelForCausalLM.from_pretrained(
             MODEL_DIR,
             local_files_only=True,
-            dtype=torch.bfloat16,
+            dtype=torch.bfloat16 if use_cuda else torch.float32,
             quantization_config=quantization,
-            device_map={"": 0},
+            device_map={"": 0 if use_cuda else "cpu"},
+            low_cpu_mem_usage=True,
         )
         model.eval()
         self.tokenizer, self.model = tokenizer, model

@@ -7,7 +7,9 @@ is packaged in the [full local bundle release](https://github.com/Mos3ad10/UNI/r
 For a new PC, follow the [step-by-step setup guide](SETUP_ON_ANOTHER_PC.md).
 It creates or reuses an environment named `UNI`, installs the pinned libraries,
 gets the final dataset and selected ranker from GitHub, and reuses a verified
-Qwen copy or downloads the pinned model from Hugging Face.
+Qwen copy or downloads the pinned model from Hugging Face. The same local Qwen
+weights can run with CUDA or on a CPU; CPU response time and memory fit must be
+checked on the receiving PC.
 The [final processed dataset](DATASET.md) is also available as a separate
 GitHub Release download; original raw source downloads are not included.
 Old ALS, FAISS, embedding, training, and experiment weights were left out of

@@ -25,22 +25,25 @@ Hugging Face is used only to download weights if needed.
 Use Windows PowerShell in VS Code or an Anaconda PowerShell Prompt. Check:
 
 ```powershell
-nvidia-smi
 git --version
 conda --version
 Get-PSDrive -Name C
+Get-CimInstance Win32_ComputerSystem | Select-Object Model, TotalPhysicalMemory
+nvidia-smi
 ```
 
-The app needs a compatible NVIDIA CUDA GPU and driver to run Qwen locally.
-The original PC used an RTX 4070; a different GPU has not been tested. Plan
-for at least **25 GB free** if Qwen must be downloaded or copied, plus room
-for the `UNI` Python environment. Install
+`nvidia-smi` may say the command is unavailable on a PC without an NVIDIA
+GPU; that is allowed. The same pinned Qwen3-8B weights can run in 4-bit mode
+on the CPU, but CPU responses can be much slower. Whether they fit depends
+on the PC's available RAM; record the RAM amount and test on that PC. The
+original PC used an RTX 4070, and a different GPU or a full CPU run has not
+been tested. Plan for at least **25 GB free** if Qwen must be downloaded or
+copied, plus room for the `UNI` Python environment. Install
 [Git for Windows](https://git-scm.com/download/win) and
 [Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/install)
 if missing. If `conda` is unavailable only inside VS Code, use an Anaconda
-PowerShell Prompt. If CUDA hardware or driver support is missing, stop and
-report it before downloading the 15 GB model. Do not switch to Ollama or a
-cloud model.
+PowerShell Prompt. If the PC has little available RAM, report its specifications
+before downloading the 15 GB model. Do not switch to Ollama or a cloud model.
 
 ## 2. Clone the code
 
@@ -76,8 +79,9 @@ the exact pinned revision from Hugging Face and verifies it afterward.
 From the cloned repository, the PowerShell setup script checks whether an
 environment named `UNI` exists. If absent, it creates `UNI` with Python
 3.10.19. If present, it requires Python 3.10.x and uses that environment. It
-installs pinned CUDA PyTorch and the libraries in `pyproject.toml`, checks
-`torch.cuda.is_available()`, and then downloads any missing runtime files:
+installs pinned CUDA PyTorch when an NVIDIA driver works, or pinned CPU
+PyTorch otherwise. It installs the libraries in `pyproject.toml`, reports
+whether Qwen will use CUDA or CPU, and then downloads any missing runtime files:
 
 ```powershell
 Set-Location -LiteralPath $repoRoot
@@ -96,7 +100,11 @@ the same steps manually from `$repoRoot`:
 ```powershell
 conda env list
 conda create -n UNI python=3.10.19 pip -y
-conda run -n UNI python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu118
+if (Get-Command nvidia-smi -ErrorAction SilentlyContinue) {
+    conda run -n UNI python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu118
+} else {
+    conda run -n UNI python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+}
 conda run -n UNI python -m pip install .
 conda run -n UNI python -c "import torch; print(torch.cuda.is_available())"
 conda run -n UNI python -m scripts.bootstrap_new_pc
@@ -106,9 +114,11 @@ Run `conda create` **only if `UNI` is absent**. If an existing `UNI` has the
 wrong Python version, inspect and report it before changing that environment.
 For a custom existing Qwen folder in the manual path, add
 `--qwen-path 'D:\path\to\Qwen3-8B'` to the last command.
-The CUDA check must print `True`. If it prints `False`, inspect the driver and
-the [official PyTorch installation guidance](https://pytorch.org/get-started/locally/);
-do not silently change the Qwen model or use a cloud substitute.
+The CUDA check prints `True` for CUDA or `False` for CPU. On a PC expected to
+have CUDA, inspect a surprising `False` with the
+[official PyTorch installation guidance](https://pytorch.org/get-started/locally/).
+The CPU path uses the same verified Qwen model; it may take much longer to
+answer. Do not silently change the Qwen model or use a cloud substitute.
 
 The asset setup downloads the final dataset TAR and the separate ranker file
 from GitHub, verifies the dataset manifest and ranker hash, and installs them
@@ -160,7 +170,7 @@ conda run -n UNI python -m pip install pytest==9.1.1 httpx==0.28.1
 conda run -n UNI python -m pytest -q
 ```
 
-Report the restored paths, GPU and CUDA result, whether the final dataset,
+Report the restored paths, GPU/RAM and CUDA result, whether the final dataset,
 ranker, and Qwen hashes verified, whether the app answered a request, and any
 TMDb-only limitations. Do not claim success based on tests from the original
 PC. Do not retrain models or delete files as part of this transfer.

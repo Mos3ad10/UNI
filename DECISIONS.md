@@ -1,5 +1,21 @@
 # Decisions for the active cascade project
 
+## ADR-051: Run the same Qwen weights on a CPU when CUDA is absent
+
+- **Authorization:** 30 November 2026. The viewer wants the project to run on
+  a friend's PC that may not have CUDA, while retaining the existing weights.
+- **Selection:** Keep the selected dataset, ranker, Qwen3-8B revision, file
+  hashes, prompt and recommendation logic. On a PC without working CUDA,
+  install PyTorch 2.7.1 from the CPU wheel index and load the same Qwen3-8B
+  snapshot with 4-bit bitsandbytes on CPU. Keep the existing CUDA path when
+  available. Do not substitute another model or cloud inference.
+- **Evidence and limit:** A tiny local Qwen3 model loaded with the pinned
+  PyTorch/Transformers/bitsandbytes versions and generated on CPU; four
+  targeted transfer tests and the 54-test suite passed. The full 8B CPU run, its memory fit and
+  response time must be verified on the friend's PC. See
+  `reports/cpu_transfer_evidence.md`.
+
+
 ## ADR-050: `UNI` environment and conditional Qwen download on a new PC
 
 - **Authorization:** 30 November 2026. The viewer asked the receiving agent

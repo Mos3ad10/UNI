@@ -41,7 +41,9 @@ all-ratings ranker for requests with prior ratings and no explicit text.
 
 The original PC continues to use its existing `subway_rl` environment. For a
 new Windows PC, the viewer selected an environment named `UNI` with Python
-3.10.x and the pinned project dependencies. The new-PC setup verifies the
+3.10.x and the pinned project dependencies. Use CUDA where available or the
+same pinned Qwen3-8B weights with 4-bit CPU inference where it is not. CPU
+speed and memory fit must be measured on the receiving PC. The setup verifies the
 selected final processed dataset and LightGBM ranker downloaded from GitHub,
 then checks for the pinned Qwen3-8B snapshot locally. Only when no verified
 local Qwen copy is available may it download revision
@@ -63,8 +65,8 @@ title is absent, the chat says which titles are not in our data and returns no
 recommendations; it must not substitute word matches or exclude an inferred
 genre. For available titles, the chat passes temporary positive and negative
 signals to the existing all-ratings ranker without creating a user or saving
-ratings. Its 4-bit weights must pass SHA-256
-verification before loading, and model files load only from disk. Qwen does
+ratings. Its pinned snapshot must pass SHA-256 verification before 4-bit
+loading, and model files load only from disk. Qwen does
 not select movie IDs or change ranking weights. The cascade enforces all
 exact filters and ranks the eligible movies. The chat uses aggregate popularity
 when no ordering or title preferences are requested. A named actor request

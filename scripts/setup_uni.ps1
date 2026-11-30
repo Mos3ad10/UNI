@@ -9,8 +9,10 @@ Set-Location -LiteralPath $repoRoot
 if (-not (Get-Command conda -ErrorAction SilentlyContinue)) {
     throw 'Miniconda/conda is missing. Install Miniconda, reopen PowerShell, and run this script again.'
 }
-if (-not (Get-Command nvidia-smi -ErrorAction SilentlyContinue)) {
-    throw 'NVIDIA CUDA driver was not found. Check this PC before downloading the 15 GB Qwen model.'
+$hasNvidiaDriver = $false
+if (Get-Command nvidia-smi -ErrorAction SilentlyContinue) {
+    & nvidia-smi | Out-Null
+    $hasNvidiaDriver = $LASTEXITCODE -eq 0
 }
 
 $envList = (& conda env list --json | ConvertFrom-Json)
@@ -29,15 +31,27 @@ if ($LASTEXITCODE -ne 0 -or $pythonVersion -ne '3.10') {
     throw "UNI must have Python 3.10.x; found $pythonVersion. Inspect the existing environment before changing it."
 }
 
-Write-Host 'Installing the pinned CUDA PyTorch and project libraries into UNI...'
-& conda run -n UNI python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu118
+if ($hasNvidiaDriver) {
+    Write-Host 'Installing pinned CUDA PyTorch into UNI...'
+    $torchIndex = 'https://download.pytorch.org/whl/cu118'
+} else {
+    Write-Host 'No NVIDIA CUDA driver found. Installing pinned CPU PyTorch into UNI...'
+    $torchIndex = 'https://download.pytorch.org/whl/cpu'
+}
+& conda run -n UNI python -m pip install torch==2.7.1 --index-url $torchIndex
 if ($LASTEXITCODE -ne 0) { throw 'PyTorch installation failed.' }
+Write-Host 'Installing the pinned project libraries into UNI...'
 & conda run -n UNI python -m pip install .
 if ($LASTEXITCODE -ne 0) { throw 'Project library installation failed.' }
 
 $cuda = (& conda run -n UNI python -c "import torch; print(torch.cuda.is_available())" | Where-Object { $_ -match '^(True|False)$' } | Select-Object -Last 1)
-if ($LASTEXITCODE -ne 0 -or $cuda -ne 'True') {
-    throw 'CUDA is unavailable in UNI. Check the NVIDIA driver and PyTorch compatibility; do not substitute a cloud model.'
+if ($LASTEXITCODE -ne 0 -or $cuda -notin @('True', 'False')) {
+    throw 'Could not inspect the PyTorch runtime in UNI.'
+}
+if ($cuda -eq 'True') {
+    Write-Host 'Qwen will run with CUDA.'
+} else {
+    Write-Host 'Qwen will run on the CPU. The same verified weights are used; responses may be much slower.'
 }
 
 $argsForPython = @('-m', 'scripts.bootstrap_new_pc')
