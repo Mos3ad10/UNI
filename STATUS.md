@@ -1,5 +1,18 @@
 # Current status
 
+**Phase A, plot-embedding content signal (30 November 2026): BLOCKED before
+plot acquisition.** The pinned 15-feature baseline and a fresh retrain both
+reproduced the recorded validation Recall@10 0.097297, Hit Rate@10 0.347107,
+and NDCG@10 0.090526 from SHA-256-verified training/validation caches. The
+cache stores explicit negatives together with unobserved films under label 0,
+so its recorded 3,648 explicit negatives cannot be counted independently from
+that cache alone. The official TMDb API Terms of Use, Section 1.C.x, prohibit
+using TMDb content with an ML or AI application, including training. No plot
+overviews were fetched, no embedding encoder was downloaded, no test cohort was
+opened, and the serving model/config remain unchanged. A separate written TMDb
+authorization covering ML use, or a plot source licensed for ML, is required
+to resume. See [Phase A evidence](reports/plot_embedding_evidence.md).
+
 **DSPy prompt selection (30 November 2026):** The local Qwen request parser now
 uses two SHA-256-pinned few-shot examples selected by DSPy 3.5.0. On 16 small
 synthetic validation requests, exact validated-state accuracy was 14/16 for

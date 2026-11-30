@@ -1,5 +1,28 @@
 # Decisions for the active cascade project
 
+## ADR-053: Block TMDb plot embeddings under the current API license
+
+- **Authorization:** The viewer supplied Phase A for a plot-embedding ranker
+  experiment and required a baseline reproduction gate and terms review.
+- **Baseline:** A new offline gate verifies the existing train/validation cache
+  hashes, 15-feature order, selected model hash, query and candidate counts,
+  and the three frozen validation metrics. A fresh 320-tree LightGBM retrain
+  from the retained cache reproduced those validation metrics. The cache does
+  not distinguish explicit negative labels from unobserved label-0 entries,
+  so the 3,648-negative count remains receipt-attested, not independently
+  reconstructed.
+- **Decision:** Stop before fetching TMDb overviews. Section 1.C.x of the
+  [official TMDb API Terms of Use](https://www.themoviedb.org/api-terms-of-use)
+  prohibits use of its API or content in connection with an ML or AI
+  application, including training. The earlier personal-use API token does
+  not establish a separate written ML license. The prior user statement about
+  written IMDb republishing permission concerns a different provider.
+- **Consequence:** No embedding or ranker variant was trained; the selected
+  ranker and serving config remain unchanged. Resume Phase A only with
+  written TMDb authorization for this ML use or a plot source licensed for
+  model training and local serving. Phase B was not started. See
+  `reports/plot_embedding_evidence.md`.
+
 ## ADR-052: DSPy-selected few-shot request prompt
 
 - **Authorization:** 30 November 2026. The viewer requested prompt enhancement
