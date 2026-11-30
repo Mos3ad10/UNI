@@ -1,5 +1,9 @@
 # Open and run the clean movie recommender
 
+If you are downloading from GitHub on another PC, start with
+[SETUP_ON_ANOTHER_PC.md](SETUP_ON_ANOTHER_PC.md). A Git clone contains source
+code only; that guide downloads and verifies the full runnable Release.
+
 ## On your Windows PC
 
 Copy this entire folder to any location. The friend needs a supported NVIDIA
@@ -8,7 +12,9 @@ GPU and driver to run the local Qwen3-8B model. The original PC used an RTX
 disk space for this folder plus the Python environment.
 
 Install Miniconda. Open this folder in VS Code and run in its PowerShell
-terminal, or use the Miniconda Prompt if `conda` is not recognized:
+terminal, or use the Miniconda Prompt if `conda` is not recognized. Use the
+existing `subway_rl` environment if it is already on this PC; run the first
+command below only if it does not exist:
 
 ```powershell
 conda create -n subway_rl python=3.10.19 pip -y
