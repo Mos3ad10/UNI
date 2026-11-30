@@ -13,6 +13,14 @@ opened, and the serving model/config remain unchanged. A separate written TMDb
 authorization covering ML use, or a plot source licensed for ML, is required
 to resume. See [Phase A evidence](reports/plot_embedding_evidence.md).
 
+**Phase A source follow-up:** The final catalog was checked after the viewer
+asked to use its short description. It has no plot/overview/summary/synopsis
+column. Its `metadataText` field is populated for all 87,585 catalog rows but
+contains only title, year, genres, runtime, directors and cast. No prose plot
+description was found in the retained processed files. The viewer has been
+asked whether to run a narrower metadata-embedding experiment or supply a
+separate description file. No new model or serving change was made.
+
 **DSPy prompt selection (30 November 2026):** The local Qwen request parser now
 uses two SHA-256-pinned few-shot examples selected by DSPy 3.5.0. On 16 small
 synthetic validation requests, exact validated-state accuracy was 14/16 for

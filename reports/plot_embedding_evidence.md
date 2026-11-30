@@ -69,6 +69,22 @@ ML use, or choose a plot-text source whose license permits embedding, training,
 local inference, caching, and sharing with a friend. This is a provider/license
 prerequisite rather than a model-quality result.
 
+## Follow-up: proposed descriptions already in the dataset
+
+The viewer then asked to use the dataset's short description instead of TMDb
+overviews. Schema and row checks of the selected `movie_catalog.parquet` found
+no `description`, `plot`, `overview`, `synopsis` or `summary` field. The only
+text column is `metadataText`, populated for all 87,585 rows. For example,
+*Toy Story (1995)* contains title, year, genres, runtime, director and cast;
+*Ratatouille (2007)* has the same kind of list. There is no story or tone
+sentence. A full schema scan of retained processed Parquet files found no
+other plot-description field. Some catalog metadata was recovered through
+TMDb, so using the entire field for ML without checking row provenance would
+also reintroduce the terms problem. A metadata-only embedding experiment is
+possible after identifying and excluding TMDb-derived content, but it would
+not test the originally requested plot signal. The viewer was asked which
+source to use. No embedding or retraining was started for this follow-up.
+
 ## Checks
 
 From this checkout in the existing `subway_rl` environment:
